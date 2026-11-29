@@ -9,9 +9,9 @@ values never leave the local scanner (ADR-0006).
 | File | Purpose |
 | --- | --- |
 | `schema.sql` | The `scan_events` table and its indexes. The only place the DDL is written. |
-| `db.py` | Connection handling, insert and read of one scan event. |
+| `db.py` | Connection handling, insert, read of one scan event, paginated list and aggregate queries. |
 | `config.py` | Settings read from environment variables. |
-| `validation.py` | The request contract: allowed keys, values and counts. Pure functions. |
+| `validation.py` | The request contract: allowed body keys, values and counts, plus the query parameters of the history and statistics endpoints. Pure functions. |
 | `auth.py` | Authentication (hashed per-employee bearer credentials), roles, permissions and ownership checks. |
 | `routes.py` | The HTTP endpoints. |
 | `app.py` | The application factory. |
