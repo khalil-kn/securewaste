@@ -69,6 +69,7 @@ cannot be replayed as a token, and a token always identifies who is acting.
 | Store a scan event (owned by the caller) | yes | no | yes |
 | Read own scan events | yes | yes | yes |
 | Read any scan event | no | yes | yes |
+| Read the aggregate statistics | no | yes | yes |
 | Read the audit log | no | yes | no |
 | Manage users | no | no | yes |
 
@@ -177,6 +178,89 @@ Reads one stored scan event.
 An `employee` may read only their own events. `security_officer` and `admin` may read any event,
 including unattributed historical rows.
 
+### `GET /api/v1/scans`
+
+The paginated scan history, newest first. Every record comes from the scope of the authenticated
+credential: an `employee` only ever sees their own records, `security_officer` and `admin` see
+every record and may narrow the list to one employee.
+
+| Parameter | Meaning |
+| --- | --- |
+| `limit` | Page size, 1 to 200. Default `50`. |
+| `offset` | Number of records to skip, 0 or more. Default `0`. |
+| `from` | Lower bound of the event timestamp, inclusive. ISO 8601 with a timezone offset. |
+| `to` | Upper bound of the event timestamp, exclusive. ISO 8601 with a timezone offset. |
+| `employee_id` | Optional UUID. Only a `security_officer` or `admin` may use it for another employee. |
+
+The records are ordered by `(event_timestamp DESC, event_id DESC)`, so paging is stable even when
+several events share a timestamp.
+
+```bash
+curl "http://127.0.0.1:5001/api/v1/scans?limit=20&from=2026-11-01T00:00:00Z" \
+  -H "Authorization: Bearer $CLOUD_API_TOKEN"
+```
+
+```json
+{
+  "items": [
+    {
+      "event_id": "3f0c1d2e-4b5a-4c6d-8e9f-0a1b2c3d4e5f",
+      "timestamp": "2026-11-20T10:30:00+00:00",
+      "classification": "Confidential",
+      "risk": "High",
+      "employee_id": "11111111-2222-3333-4444-555555555555",
+      "counts": { "email": 2, "phone": 1, "keyword": 3 }
+    }
+  ],
+  "pagination": { "limit": 20, "offset": 0, "total": 1, "count": 1, "has_more": false },
+  "scope": { "type": "employees", "employee_ids": ["11111111-2222-3333-4444-555555555555"] }
+}
+```
+
+An item holds the approved metadata only: event id, timestamp, classification, the optional
+risk, the owner and the three counts. No document, filename, path, snippet or finding value is
+returned or stored. `scope` reports the scope that was applied: `all_authorized` for a caller
+that may read every record, otherwise the list of owner ids the query was restricted to.
+
+| Status | When |
+| --- | --- |
+| `200` | The page is returned. An empty result is `items: []` and `total: 0`. |
+| `400` | A parameter is out of range, not a UUID or not a date with a timezone offset. The response lists the fields to fix. |
+| `401` | The bearer token is missing, unknown or expired. |
+| `403` | An `employee` asked for the history of another employee. |
+| `503` | The database cannot be reached. |
+
+### `GET /api/v1/stats`
+
+The aggregate statistics over the records the caller is authorized to read. Requires the
+permission to read statistics (`security_officer` or `admin`); an `employee` receives `403` and
+uses the history endpoint instead. The same `from`, `to` and `employee_id` filters apply.
+
+```bash
+curl "http://127.0.0.1:5001/api/v1/stats" -H "Authorization: Bearer $CLOUD_API_TOKEN"
+```
+
+```json
+{
+  "totals": { "scans": 3, "email": 8, "phone": 5, "keyword": 5 },
+  "by_classification": { "Confidential": 2, "Internal": 1 },
+  "by_risk": { "High": 1, "Low": 1, "unrated": 1 },
+  "filters": { "from": null, "to": null, "employee_id": null },
+  "scope": { "type": "all_authorized" }
+}
+```
+
+The response holds aggregate numbers only. Records without a risk are counted as `unrated`; a
+risk is never invented for them.
+
+| Status | When |
+| --- | --- |
+| `200` | The statistics are returned. An empty scope gives zero totals and empty breakdowns. |
+| `400` | A parameter is out of range, not a UUID or not a date with a timezone offset. |
+| `401` | The bearer token is missing, unknown or expired. |
+| `403` | The role of the token may not read statistics, or an `employee` asked for another employee. |
+| `503` | The database cannot be reached. |
+
 ## Running the API
 
 ```bash
@@ -196,18 +280,19 @@ Serve the API over HTTPS outside a local machine: bearer tokens travel in clear 
 never sends `employee_id`. Rows stored before attribution existed keep `employee_id = NULL`
 (unattributed). Only `security_officer` and `admin` can read them.
 
-## Migration (SCRUM-45)
+## Migration (SCRUM-45 and SCRUM-47)
 
 Numbered SQL files live in `cloud_api/migrations/`. Apply them in order:
 
 ```bash
 psql "$CLOUD_DATABASE_URL" -f cloud_api/migrations/000_schema_migrations.sql
 psql "$CLOUD_DATABASE_URL" -f cloud_api/migrations/001_scrum45_employee_and_nullable_risk.sql
+psql "$CLOUD_DATABASE_URL" -f cloud_api/migrations/002_stats_history_indexes.sql
 ```
 
-Historic rows keep their `risk` value and get `employee_id = NULL` (unattributed). Roll back by
-restoring from a backup (`pg_dump`) taken before migration; the ALTERs are not automatically
-reversible.
+Historic rows keep their `risk` value and get `employee_id = NULL` (unattributed). The SCRUM-47
+migration only adds indexes for the history and the statistics. Roll back by restoring from a
+backup (`pg_dump`) taken before migration; the ALTERs are not automatically reversible.
 
 ## Tests
 
