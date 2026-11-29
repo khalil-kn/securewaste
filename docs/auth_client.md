@@ -21,6 +21,26 @@ Authorization: Bearer swt_xxxxxxxx
 |---|---|
 | `POST /api/v1/scans` | employee, admin |
 | `GET /api/v1/scans/<event_id>` | the owner of the event, or security_officer / admin |
+| `GET /api/v1/scans` | the owner (own history), or security_officer / admin |
+| `GET /api/v1/stats` | security_officer, admin |
+
+### `GET /api/v1/scans` — paginated history
+Query parameters: `limit` (1 to 200, default 50), `offset` (0 or more), `from` (inclusive, ISO 8601 with
+a timezone offset), `to` (exclusive, same format) and an optional `employee_id` (UUID).
+Records come back newest first, ordered by `(event_timestamp DESC, event_id DESC)`. The scope comes
+from the token: an employee only ever sees their own records, and asking for another employee is
+refused with 403. `security_officer` and `admin` may filter by `employee_id`.
+
+Each item holds only the approved metadata: `event_id`, `timestamp`, `classification` (one of
+`Public`, `Internal`, `Confidential`, `Highly Confidential`), `risk` (`Low`, `Medium`, `High` or
+`null`), `employee_id` and `counts` (`email`, `phone`, `keyword`). No document, filename, path,
+snippet or finding value is ever returned.
+
+### `GET /api/v1/stats` — aggregate statistics
+The same `from`, `to` and `employee_id` filters apply. The response holds numbers only:
+`totals` (scans and the summed counts), `by_classification`, `by_risk` (records without a risk are
+counted as `unrated`), the applied `filters` and the applied `scope`. An employee receives 403 and
+uses the history endpoint instead.
 
 ## Rules for the client
 1. **Do not send `employee_id`.** The server takes the owner from the token. A body that contains
@@ -38,7 +58,7 @@ Authorization: Bearer swt_xxxxxxxx
 | 409 | `event_id` already stored | Treat as already synced |
 | 400 | Payload does not match the contract (details are in the response) | Do not retry unchanged. Fix the payload. |
 | 401 | Token missing, unknown or expired (same message for all three) | Stop and ask for a new token. There is no refresh endpoint. |
-| 403 | Authenticated, but this role is not allowed | Do not retry. Report it. |
+| 403 | Authenticated, but this role is not allowed, or an employee asked for another employee's records | Do not retry. Report it. |
 | 404 | Event does not exist, or is not yours | Do not retry. |
 | 503 | Database not reachable | Retry later with backoff |
 
@@ -50,9 +70,9 @@ Authorization: Bearer swt_xxxxxxxx
 Both tokens work during the overlap.
 
 ## Roles
-- **employee:** create scans and read their own.
-- **security_officer:** read all scans and the audit log. Cannot create scans.
-- **admin:** create scans, read all, manage users. Cannot read the audit log.
+- **employee:** create scans, read their own history and their own events.
+- **security_officer:** read all scans, the aggregate statistics and the audit log. Cannot create scans.
+- **admin:** create scans, read all, read the aggregate statistics, manage users. Cannot read the audit log.
 
 ## Server configuration (for operators)
 `CLOUD_API_CREDENTIALS` is a comma-separated list of
