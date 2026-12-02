@@ -1,9 +1,8 @@
-﻿"""Tests for request-local redaction target generation."""
+"""Tests for request-local redaction target generation."""
 
 from securewaste.core.extraction import PageText
 from securewaste.services.detect_service import detect_pages
 from securewaste.services.redaction_service import build_redaction_targets
-
 
 KEY = b"synthetic-test-key"
 
@@ -41,9 +40,7 @@ def test_email_target():
 
 
 def test_repeated_email_creates_one_target():
-    findings, targets = prepare(
-        "alice@example.com and alice@example.com"
-    )
+    findings, targets = prepare("alice@example.com and alice@example.com")
 
     assert len(findings) == 1
     assert findings[0].occurrences == 2
@@ -51,9 +48,7 @@ def test_repeated_email_creates_one_target():
 
 
 def test_multiple_sensitive_values():
-    findings, targets = prepare(
-        "Email: alice@example.com Phone: 98123456"
-    )
+    findings, targets = prepare("Email: alice@example.com Phone: 98123456")
 
     values = {target.value for target in targets}
 
@@ -67,10 +62,7 @@ def test_keyword_target():
         keywords=["confidential"],
     )
 
-    assert any(
-        target.value == "CONFIDENTIAL"
-        for target in targets
-    )
+    assert any(target.value == "CONFIDENTIAL" for target in targets)
 
 
 def test_no_findings_no_targets():
@@ -98,9 +90,7 @@ def test_multipage_targets():
     ]
 
     findings = detect_pages(pages, [], 0.5, KEY)
-    targets = build_redaction_targets(
-        pages, [], 0.5, KEY, findings
-    )
+    targets = build_redaction_targets(pages, [], 0.5, KEY, findings)
 
     assert len(targets) == 2
     assert {t.page_number for t in targets} == {1, 3}

@@ -17,10 +17,7 @@ def build_redaction_targets(
 ) -> list[RedactionTarget]:
     """Re-detect raw matches locally and match them to approved findings."""
 
-    approved = {
-        (finding.rule_id, finding.page_number, finding.value_hmac)
-        for finding in findings
-    }
+    approved = {(finding.rule_id, finding.page_number, finding.value_hmac) for finding in findings}
 
     targets: list[RedactionTarget] = []
     seen: set[tuple] = set()
@@ -64,14 +61,8 @@ def targets_cover_findings(findings: list, targets: list[RedactionTarget]) -> bo
     if not findings or not targets:
         return False
 
-    expected = {
-        (finding.page_number, finding.value_hmac)
-        for finding in findings
-    }
+    expected = {(finding.page_number, finding.value_hmac) for finding in findings}
 
-    actual = {
-        (target.page_number, target.finding_id)
-        for target in targets
-    }
+    actual = {(target.page_number, target.finding_id) for target in targets}
 
     return expected == actual

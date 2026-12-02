@@ -4,10 +4,9 @@ from pathlib import Path
 
 import pymupdf
 
+from securewaste.core.upload import Limits
 from securewaste.services.detect_service import scan_file
 from securewaste.services.pdf_redaction_workflow import process_pdf_redaction
-from securewaste.core.upload import Limits
-
 
 KEY = b"synthetic-test-key"
 
@@ -58,13 +57,13 @@ def test_pdf_redaction_workflow(tmp_path: Path):
         assert "alice@example.com" in original[0].get_text()
 
 
-
 def test_workflow_blocks_failed_verification(tmp_path, monkeypatch):
     import pymupdf
+
     from securewaste.core.extraction import PageText
     from securewaste.core.upload import Limits
-    from securewaste.services.detect_service import detect_pages
     from securewaste.services import pdf_redaction_workflow as workflow
+    from securewaste.services.detect_service import detect_pages
 
     source = tmp_path / "original.pdf"
     output = tmp_path / "sanitized.pdf"
@@ -95,7 +94,13 @@ def test_workflow_blocks_failed_verification(tmp_path, monkeypatch):
     )
 
     result = workflow.process_pdf_redaction_result(
-        source, output, pages, findings, [], 0.0, key,
+        source,
+        output,
+        pages,
+        findings,
+        [],
+        0.0,
+        key,
         Limits(
             max_bytes=10485760,
             max_pdf_pages=100,
@@ -113,6 +118,7 @@ def test_workflow_blocks_failed_verification(tmp_path, monkeypatch):
 
 def test_workflow_reports_unmappable_findings(tmp_path):
     import pymupdf
+
     from securewaste.core.extraction import PageText
     from securewaste.core.upload import Limits
     from securewaste.services.detect_service import detect_pages
@@ -129,9 +135,7 @@ def test_workflow_reports_unmappable_findings(tmp_path):
         page.insert_text((72, 72), "Public information")
         document.save(source)
 
-    findings = detect_pages(
-        [PageText(1, "alice@example.com")], [], 0.0, key
-    )
+    findings = detect_pages([PageText(1, "alice@example.com")], [], 0.0, key)
 
     assert len(findings) == 1
 
@@ -157,6 +161,7 @@ def test_workflow_reports_unmappable_findings(tmp_path):
 
 def test_workflow_preserves_unselected_value(tmp_path):
     import pymupdf
+
     from securewaste.core.extraction import PageText
     from securewaste.core.upload import Limits
     from securewaste.services.detect_service import detect_pages
@@ -174,18 +179,20 @@ def test_workflow_preserves_unselected_value(tmp_path):
         page.insert_text((72, 110), "bob@example.com")
         document.save(source)
 
-    pages = [
-        PageText(1, "alice@example.com\nbob@example.com")
-    ]
+    pages = [PageText(1, "alice@example.com\nbob@example.com")]
 
-    selected = detect_pages(
-        [PageText(1, "alice@example.com")], [], 0.0, key
-    )
+    selected = detect_pages([PageText(1, "alice@example.com")], [], 0.0, key)
 
     assert len(selected) == 1
 
     result = process_pdf_redaction_result(
-        source, output, pages, selected, [], 0.0, key,
+        source,
+        output,
+        pages,
+        selected,
+        [],
+        0.0,
+        key,
         Limits(
             max_bytes=10485760,
             max_pdf_pages=100,

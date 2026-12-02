@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from securewaste.core.errors import ExtractionFailed
-from securewaste.core.redaction import redact, RedactionResult
+from securewaste.core.redaction import RedactionResult, redact
 from securewaste.core.upload import Limits
 from securewaste.services.redaction_service import (
     build_redaction_targets,
@@ -44,18 +44,14 @@ def process_pdf_redaction_result(
     )
 
     if not targets_cover_findings(findings, targets):
-        mapped = {
-            (target.page_number, target.finding_id)
-            for target in targets
-        }
+        mapped = {(target.page_number, target.finding_id) for target in targets}
 
         return RedactionResult(
             status="incomplete",
             unmappable=[
                 (finding.page_number, finding.value_hmac)
                 for finding in findings
-                if (finding.page_number, finding.value_hmac)
-                not in mapped
+                if (finding.page_number, finding.value_hmac) not in mapped
             ],
         )
 
@@ -64,7 +60,6 @@ def process_pdf_redaction_result(
             prefix=".verify-",
             dir=output.parent,
         ) as directory:
-
             staged = Path(directory) / "candidate.pdf"
 
             result = redact(source, staged, targets)

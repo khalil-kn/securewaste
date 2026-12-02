@@ -4,9 +4,9 @@ from pathlib import Path
 from uuid import UUID
 
 from securewaste.db.repositories import (
+    delete_document,
     get_document,
     list_document_redactions,
-    delete_document,
 )
 
 
@@ -52,7 +52,6 @@ def remove_document(conn, storage_dir, document_id):
     outputs = []
 
     for redaction in redactions:
-
         expected = str(UUID(redaction["id"])) + ".pdf"
 
         if redaction["output_name"] != expected:

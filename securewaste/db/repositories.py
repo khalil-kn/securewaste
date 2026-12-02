@@ -12,7 +12,6 @@ Filled in Milestone 3 (persistence). Example of the expected style:
 """
 
 
-
 def get_document(conn, document_id: str):
     """Retrieve document metadata by ID."""
     return conn.execute(
@@ -137,7 +136,6 @@ def list_redaction_items(conn, redaction_id: str):
     ).fetchall()
 
 
-
 def insert_document(conn, document_id, upload, uploaded_at):
     """Persist validated document metadata."""
     conn.execute(
@@ -162,8 +160,12 @@ def insert_document(conn, document_id, upload, uploaded_at):
 
 
 def insert_completed_scan(
-    conn, scan_id, document_id,
-    ruleset_version, started_at, finished_at,
+    conn,
+    scan_id,
+    document_id,
+    ruleset_version,
+    started_at,
+    finished_at,
 ):
     """Persist a successfully completed scan."""
     conn.execute(
@@ -220,7 +222,6 @@ def insert_finding(conn, finding_id, scan_id, finding, updated_at):
     )
 
 
-
 def list_document_redactions(conn, document_id):
     return conn.execute(
         "SELECT * FROM redactions WHERE document_id = ?",
@@ -234,7 +235,6 @@ def delete_document(conn, document_id):
         (document_id,),
     )
     return cursor.rowcount == 1
-
 
 
 def list_documents(conn):

@@ -1,7 +1,7 @@
 """Document upload, scanning, and V3 classification routes."""
 
-from pathlib import Path
 import sqlite3
+from pathlib import Path
 
 from flask import Blueprint, current_app, render_template, request
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -9,12 +9,12 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from securewaste.core.errors import ExtractionFailed, UploadRejected
 from securewaste.core.ml_classifier import predict_classification_v3_dict
 from securewaste.core.upload import Limits, validate_upload
+from securewaste.db.connection import get_db
 from securewaste.services.classify_service import risk_guidance
 from securewaste.services.detect_service import scan_file
-from securewaste.services.sync_service import sync_scan
-from securewaste.db.connection import get_db
-from securewaste.services.scan_persistence import utc_now
 from securewaste.services.redaction_retention import retain_pdf_for_redaction
+from securewaste.services.scan_persistence import utc_now
+from securewaste.services.sync_service import sync_scan
 
 bp = Blueprint("documents", __name__)
 

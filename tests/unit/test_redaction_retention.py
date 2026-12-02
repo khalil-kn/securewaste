@@ -3,12 +3,12 @@
 import pymupdf
 import pytest
 
-from securewaste.core.upload import Limits, validate_upload
 from securewaste.core.extraction import PageText
-from securewaste.services.detect_service import detect_pages
-from securewaste.services.scan_persistence import utc_now
-from securewaste.services.redaction_retention import retain_pdf_for_redaction
+from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.repositories import get_document, list_findings
+from securewaste.services.detect_service import detect_pages
+from securewaste.services.redaction_retention import retain_pdf_for_redaction
+from securewaste.services.scan_persistence import utc_now
 
 
 def make_input(tmp_path):
@@ -39,9 +39,7 @@ def test_retention_preserves_original(db, tmp_path):
     source, upload, findings = make_input(tmp_path)
     storage = tmp_path / "retained"
 
-    document_id, scan_id = retain_pdf_for_redaction(
-        db, source, storage, upload, findings, utc_now()
-    )
+    document_id, scan_id = retain_pdf_for_redaction(db, source, storage, upload, findings, utc_now())
 
     original = storage / "originals" / upload.stored_name
 
@@ -51,9 +49,7 @@ def test_retention_preserves_original(db, tmp_path):
     assert len(list_findings(db, scan_id)) == 1
 
 
-def test_database_failure_removes_retained_file(
-    db, tmp_path, monkeypatch
-):
+def test_database_failure_removes_retained_file(db, tmp_path, monkeypatch):
     source, upload, findings = make_input(tmp_path)
     storage = tmp_path / "retained"
 
@@ -66,9 +62,7 @@ def test_database_failure_removes_retained_file(
     )
 
     with pytest.raises(RuntimeError):
-        retain_pdf_for_redaction(
-            db, source, storage, upload, findings, utc_now()
-        )
+        retain_pdf_for_redaction(db, source, storage, upload, findings, utc_now())
 
     assert source.exists()
     assert not (storage / "originals" / upload.stored_name).exists()
@@ -85,8 +79,6 @@ def test_existing_original_cannot_be_overwritten(db, tmp_path):
     existing.write_bytes(b"existing file")
 
     with pytest.raises(FileExistsError):
-        retain_pdf_for_redaction(
-            db, source, storage, upload, findings, utc_now()
-        )
+        retain_pdf_for_redaction(db, source, storage, upload, findings, utc_now())
 
     assert existing.read_bytes() == b"existing file"

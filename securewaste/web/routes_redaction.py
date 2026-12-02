@@ -1,17 +1,33 @@
 """Local PDF redaction endpoints."""
 
+from pathlib import Path
+from uuid import UUID
+
 from flask import (
     Blueprint,
     abort,
+    current_app,
+    redirect,
     render_template,
+    request,
+    send_file,
+    url_for,
 )
+from werkzeug.utils import secure_filename
 
+from securewaste.core.errors import ExtractionFailed
 from securewaste.db.connection import get_db
 from securewaste.db.repositories import (
     get_document,
     get_latest_completed_scan,
+    get_redaction,
+    list_document_redactions,
+    list_documents,
     list_findings,
+    list_redaction_items,
 )
+from securewaste.services.document_deletion import remove_document
+from securewaste.services.redaction_execution import execute_redaction
 
 bp = Blueprint("redaction", __name__)
 
@@ -44,12 +60,6 @@ def select_findings(document_id):
     )
 
 
-
-from flask import current_app, request, redirect, url_for
-from securewaste.core.errors import ExtractionFailed
-from securewaste.services.redaction_execution import execute_redaction
-
-
 @bp.post("/documents/<document_id>/redactions")
 def create_redaction(document_id):
 
@@ -75,18 +85,12 @@ def create_redaction(document_id):
     if not selected_ids:
         abort(400)
 
-    available = {
-        row["id"]: row
-        for row in list_findings(conn, scan["id"])
-    }
+    available = {row["id"]: row for row in list_findings(conn, scan["id"])}
 
     if not selected_ids.issubset(available):
         abort(400)
 
-    selected = [
-        row for finding_id, row in available.items()
-        if finding_id in selected_ids
-    ]
+    selected = [row for finding_id, row in available.items() if finding_id in selected_ids]
 
     try:
         redaction_id = execute_redaction(
@@ -112,13 +116,6 @@ def create_redaction(document_id):
     )
 
 
-
-from securewaste.db.repositories import (
-    get_redaction,
-    list_redaction_items,
-)
-
-
 @bp.get("/redactions/<redaction_id>")
 def redaction_result(redaction_id):
 
@@ -136,13 +133,6 @@ def redaction_result(redaction_id):
         redaction=redaction,
         items=items,
     )
-
-
-
-from pathlib import Path
-from uuid import UUID
-from flask import send_file
-from werkzeug.utils import secure_filename
 
 
 @bp.get("/redactions/<redaction_id>/download")
@@ -171,10 +161,7 @@ def download_redaction(redaction_id):
     if redaction["output_name"] != expected_name:
         abort(404)
 
-    directory = (
-        Path(current_app.config["STORAGE_DIR"])
-        / "sanitized"
-    ).resolve()
+    directory = (Path(current_app.config["STORAGE_DIR"]) / "sanitized").resolve()
 
     output = directory / expected_name
 
@@ -184,9 +171,7 @@ def download_redaction(redaction_id):
     if output.resolve().parent != directory:
         abort(404)
 
-    stem = secure_filename(
-        Path(document["display_name"]).stem
-    ) or "document"
+    stem = secure_filename(Path(document["display_name"]).stem) or "document"
 
     response = send_file(
         output,
@@ -202,10 +187,6 @@ def download_redaction(redaction_id):
     response.headers["X-Content-Type-Options"] = "nosniff"
 
     return response
-
-
-
-from securewaste.services.document_deletion import remove_document
 
 
 @bp.post("/documents/<document_id>/delete")
@@ -234,13 +215,6 @@ def delete_retained_document(document_id):
     )
 
 
-
-from securewaste.db.repositories import (
-    list_documents,
-    list_document_redactions,
-)
-
-
 @bp.get("/documents")
 def retained_documents():
 
@@ -251,9 +225,7 @@ def retained_documents():
     entries = [
         {
             "document": document,
-            "redactions": list_document_redactions(
-                conn, document["id"]
-            ),
+            "redactions": list_document_redactions(conn, document["id"]),
         }
         for document in documents
     ]

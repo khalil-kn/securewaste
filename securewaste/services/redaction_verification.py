@@ -14,10 +14,7 @@ def verify_selected_findings(
     if not selected_findings:
         raise ValueError("No findings selected for verification")
 
-    selected = {
-        (finding.rule_id, finding.page_number, finding.value_hmac)
-        for finding in selected_findings
-    }
+    selected = {(finding.rule_id, finding.page_number, finding.value_hmac) for finding in selected_findings}
 
     pages = extract_pages(
         output,
@@ -33,12 +30,15 @@ def verify_selected_findings(
         hmac_key,
     )
 
-    return sorted({
-        (finding.page_number, finding.value_hmac)
-        for finding in remaining
-        if (
-            finding.rule_id,
-            finding.page_number,
-            finding.value_hmac,
-        ) in selected
-    })
+    return sorted(
+        {
+            (finding.page_number, finding.value_hmac)
+            for finding in remaining
+            if (
+                finding.rule_id,
+                finding.page_number,
+                finding.value_hmac,
+            )
+            in selected
+        }
+    )

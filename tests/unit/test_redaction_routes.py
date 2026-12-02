@@ -1,15 +1,15 @@
 """Integration tests for PDF redaction endpoints."""
 
-from securewaste.core.upload import Limits, validate_upload
+import pymupdf
+
+from securewaste.core.detection.catalogue import RULESET_VERSION
 from securewaste.core.extraction import PageText
+from securewaste.core.upload import Limits, validate_upload
 from securewaste.services.detect_service import detect_pages
 from securewaste.services.scan_persistence import (
     persist_completed_scan,
     utc_now,
 )
-from securewaste.core.detection.catalogue import RULESET_VERSION
-
-import pymupdf
 
 
 def seed_document(db, file_type="pdf"):
@@ -50,9 +50,7 @@ def seed_document(db, file_type="pdf"):
 def test_redaction_selection_page(client, db):
     document_id, findings = seed_document(db)
 
-    response = client.get(
-        f"/documents/{document_id}/redact"
-    )
+    response = client.get(f"/documents/{document_id}/redact")
 
     assert response.status_code == 200
 
@@ -66,9 +64,7 @@ def test_redaction_selection_page(client, db):
 
 
 def test_unknown_document_returns_404(client):
-    response = client.get(
-        "/documents/nonexistent/redact"
-    )
+    response = client.get("/documents/nonexistent/redact")
 
     assert response.status_code == 404
 
@@ -76,8 +72,6 @@ def test_unknown_document_returns_404(client):
 def test_txt_redaction_returns_409(client, db):
     document_id, _ = seed_document(db, "txt")
 
-    response = client.get(
-        f"/documents/{document_id}/redact"
-    )
+    response = client.get(f"/documents/{document_id}/redact")
 
     assert response.status_code == 409

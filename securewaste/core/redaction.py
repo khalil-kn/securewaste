@@ -1,9 +1,7 @@
-
 """Opt-in PDF redaction. Raw target values must remain request-local."""
 
 from __future__ import annotations
 
-import os
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,11 +29,7 @@ def redact(src: Path, dst: Path, targets: list[RedactionTarget]) -> RedactionRes
     src, dst = Path(src), Path(dst)
     result = RedactionResult(status="failed")
 
-    if (
-        not targets
-        or src.resolve() == dst.resolve()
-        or dst.exists()
-    ):
+    if not targets or src.resolve() == dst.resolve() or dst.exists():
         return result
 
     temporary_path = None

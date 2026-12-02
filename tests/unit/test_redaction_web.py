@@ -1,4 +1,4 @@
-﻿"""Initial Flask tests for optional PDF redaction."""
+"""Initial Flask tests for optional PDF redaction."""
 
 from io import BytesIO
 

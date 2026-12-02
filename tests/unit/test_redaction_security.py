@@ -1,5 +1,6 @@
-from pathlib import Path
 """Security tests for unsupported PDF structures."""
+
+from pathlib import Path
 
 import pymupdf
 
@@ -30,7 +31,6 @@ def test_pdf_with_embedded_attachment_is_rejected(tmp_path):
 
     assert result.status != "verified"
     assert not output.exists()
-
 
 
 def test_pdf_with_annotation_is_rejected(tmp_path):
@@ -89,7 +89,6 @@ def test_pdf_with_form_field_is_rejected(tmp_path):
     assert not output.exists()
 
 
-
 def test_pdf_with_image_is_rejected(tmp_path):
     source = tmp_path / "image.pdf"
     output = tmp_path / "redacted.pdf"
@@ -125,7 +124,6 @@ def test_pdf_with_image_is_rejected(tmp_path):
     assert not output.exists()
 
 
-
 def test_existing_destination_is_preserved(tmp_path):
     source = tmp_path / "original.pdf"
     output = tmp_path / "existing.pdf"
@@ -149,10 +147,7 @@ def test_existing_destination_is_preserved(tmp_path):
     assert output.read_bytes() == original_content
 
 
-
-def test_destination_created_during_processing_is_preserved(
-    tmp_path, monkeypatch
-):
+def test_destination_created_during_processing_is_preserved(tmp_path, monkeypatch):
     source = tmp_path / "original.pdf"
     output = tmp_path / "redacted.pdf"
 
@@ -186,7 +181,6 @@ def test_destination_created_during_processing_is_preserved(
     assert triggered
     assert result.status != "verified"
     assert output.read_bytes() == competing_content
-
 
 
 def test_interrupted_output_write_is_cleaned_up(tmp_path, monkeypatch):
@@ -242,7 +236,6 @@ def test_interrupted_output_write_is_cleaned_up(tmp_path, monkeypatch):
     assert not list(tmp_path.glob(".redaction-*.pdf"))
 
 
-
 def test_pdf_with_links_is_rejected(tmp_path):
     source = tmp_path / "original.pdf"
     output = tmp_path / "redacted.pdf"
@@ -250,11 +243,13 @@ def test_pdf_with_links_is_rejected(tmp_path):
     with pymupdf.open() as document:
         page = document.new_page()
         page.insert_text((72, 72), "alice@example.com")
-        page.insert_link({
-            "kind": pymupdf.LINK_URI,
-            "from": pymupdf.Rect(72, 90, 200, 110),
-            "uri": "https://example.com/?token=synthetic-secret",
-        })
+        page.insert_link(
+            {
+                "kind": pymupdf.LINK_URI,
+                "from": pymupdf.Rect(72, 90, 200, 110),
+                "uri": "https://example.com/?token=synthetic-secret",
+            }
+        )
         document.save(source)
 
     result = redact(

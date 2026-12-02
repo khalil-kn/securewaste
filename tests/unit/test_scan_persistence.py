@@ -3,17 +3,17 @@
 import sqlite3
 from pathlib import Path
 
-from securewaste.core.upload import Limits, validate_upload
 from securewaste.core.extraction import PageText
-from securewaste.services.detect_service import detect_pages
-from securewaste.services.scan_persistence import (
-    persist_completed_scan,
-    utc_now,
-)
+from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.repositories import (
     get_document,
     get_latest_completed_scan,
     list_findings,
+)
+from securewaste.services.detect_service import detect_pages
+from securewaste.services.scan_persistence import (
+    persist_completed_scan,
+    utc_now,
 )
 
 

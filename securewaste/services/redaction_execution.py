@@ -5,17 +5,17 @@ from pathlib import Path
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
+from securewaste.core.detection.catalogue import RULESET_VERSION
 from securewaste.core.extraction import extract_pages
 from securewaste.core.upload import Limits
-from securewaste.core.detection.catalogue import RULESET_VERSION
-from securewaste.services.pdf_redaction_workflow import (
-    process_pdf_redaction_result,
-)
-from securewaste.services.scan_persistence import utc_now
 from securewaste.db.repositories import (
     insert_redaction,
     insert_redaction_item,
 )
+from securewaste.services.pdf_redaction_workflow import (
+    process_pdf_redaction_result,
+)
+from securewaste.services.scan_persistence import utc_now
 
 
 def execute_redaction(conn, config, document, scan, selected):

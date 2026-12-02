@@ -5,14 +5,14 @@ from pathlib import Path
 import pymupdf
 import pytest
 
+from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.connection import get_db
 from securewaste.db.repositories import get_redaction
-from securewaste.core.upload import Limits, validate_upload
 from securewaste.services.detect_service import scan_file
-from securewaste.services.scan_persistence import utc_now
 from securewaste.services.redaction_retention import (
     retain_pdf_for_redaction,
 )
+from securewaste.services.scan_persistence import utc_now
 
 
 @pytest.fixture
@@ -139,12 +139,9 @@ def test_unknown_download_rejected(retained_document):
 
     app, _, _, _, _ = retained_document
 
-    response = app.test_client().get(
-        "/redactions/nonexistent/download"
-    )
+    response = app.test_client().get("/redactions/nonexistent/download")
 
     assert response.status_code == 404
-
 
 
 def test_delete_document_and_sanitized_copy(retained_document):
@@ -169,9 +166,7 @@ def test_delete_document_and_sanitized_copy(retained_document):
     assert len(list((storage / "originals").glob("*.pdf"))) == 1
     assert len(list((storage / "sanitized").glob("*.pdf"))) == 1
 
-    response = client.post(
-        f"/documents/{document_id}/delete"
-    )
+    response = client.post(f"/documents/{document_id}/delete")
 
     assert response.status_code == 303
 
@@ -189,7 +184,13 @@ def test_delete_document_and_sanitized_copy(retained_document):
             "redaction_items",
         ):
             count = conn.execute(
-                f"SELECT COUNT(*) FROM {table}"
+                {
+                    "documents": "SELECT COUNT(*) FROM documents",
+                    "scans": "SELECT COUNT(*) FROM scans",
+                    "findings": "SELECT COUNT(*) FROM findings",
+                    "redactions": "SELECT COUNT(*) FROM redactions",
+                    "redaction_items": "SELECT COUNT(*) FROM redaction_items",
+                }[table]
             ).fetchone()[0]
 
             assert count == 0
@@ -202,12 +203,9 @@ def test_delete_unknown_document(retained_document):
 
     app, _, _, _, _ = retained_document
 
-    response = app.test_client().post(
-        "/documents/nonexistent/delete"
-    )
+    response = app.test_client().post("/documents/nonexistent/delete")
 
     assert response.status_code == 404
-
 
 
 def test_same_keyword_on_two_pages(app_factory, tmp_path):
@@ -252,9 +250,7 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
             utc_now(),
         )
 
-    selected = next(
-        f for f in findings if f.page_number == 1
-    )
+    selected = next(f for f in findings if f.page_number == 1)
 
     client = app.test_client()
 
@@ -268,9 +264,7 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
 
     assert response.status_code == 303
 
-    download = client.get(
-        response.headers["Location"] + "/download"
-    )
+    download = client.get(response.headers["Location"] + "/download")
 
     assert download.status_code == 200
 
@@ -278,14 +272,12 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
         stream=download.data,
         filetype="pdf",
     ) as pdf:
-
         assert "salary" not in pdf[0].get_text().lower()
         assert "salary" in pdf[1].get_text().lower()
 
     with pymupdf.open(source) as original:
         assert "salary" in original[0].get_text().lower()
         assert "salary" in original[1].get_text().lower()
-
 
 
 def test_retained_document_listing(retained_document):
@@ -306,6 +298,7 @@ def test_retained_document_listing(retained_document):
 def test_unverified_download_blocked(retained_document, status):
 
     from uuid import uuid4
+
     from securewaste.db.repositories import insert_redaction
 
     app, document_id, scan_id, _, source = retained_document
@@ -313,11 +306,7 @@ def test_unverified_download_blocked(retained_document, status):
     redaction_id = str(uuid4())
     output_name = redaction_id + ".pdf"
 
-    output = (
-        Path(app.config["STORAGE_DIR"])
-        / "sanitized"
-        / output_name
-    )
+    output = Path(app.config["STORAGE_DIR"]) / "sanitized" / output_name
 
     # Even if a file exists, an unverified result
     # must never be downloadable.
@@ -339,9 +328,7 @@ def test_unverified_download_blocked(retained_document, status):
                 utc_now(),
             )
 
-    response = app.test_client().get(
-        f"/redactions/{redaction_id}/download"
-    )
+    response = app.test_client().get(f"/redactions/{redaction_id}/download")
 
     assert response.status_code == 404
     assert response.mimetype != "application/pdf"
@@ -388,15 +375,11 @@ def test_deletion_requires_csrf(retained_document):
 
     app.config["WTF_CSRF_ENABLED"] = True
 
-    response = app.test_client().post(
-        f"/documents/{document_id}/delete"
-    )
+    response = app.test_client().post(f"/documents/{document_id}/delete")
 
     assert response.status_code == 400
 
     storage = Path(app.config["STORAGE_DIR"])
     assert len(list((storage / "originals").glob("*.pdf"))) == 1
 
-    assert app.test_client().get(
-        f"/documents/{document_id}/redact"
-    ).status_code == 200
+    assert app.test_client().get(f"/documents/{document_id}/redact").status_code == 200
