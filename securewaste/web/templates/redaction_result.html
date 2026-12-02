@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="sw-pagehead">
+    <h1>Redaction Result</h1>
+</header>
+
+<section class="sw-card">
+
+    {% if redaction.status == "verified" %}
+
+        <h2>Verification successful</h2>
+
+        <p>The selected sensitive values were removed
+           and were not detected during verification.</p>
+
+        <a class="sw-btn"
+           href="/redactions/{{ redaction.id }}/download">
+            Download sanitized PDF
+        </a>
+
+    {% elif redaction.status == "incomplete" %}
+
+        <h2>Incomplete redaction</h2>
+
+        <p role="alert">
+            Some selected findings could not be removed
+            or remain detectable. Download is disabled.
+        </p>
+
+    {% else %}
+
+        <h2>Redaction failed</h2>
+
+        <p role="alert">
+            A verified sanitized PDF could not be generated.
+        </p>
+
+    {% endif %}
+
+    <p>Redacted findings: {{ redaction.redacted_count }}</p>
+    <p>Unmappable findings: {{ redaction.unmappable_count }}</p>
+
+    {% for item in items %}
+
+        <article class="sw-card">
+            <strong>{{ item.masked_value }}</strong>
+            <p>Page: {{ item.page_number }}</p>
+            <p>Outcome: {{ item.outcome }}</p>
+        </article>
+
+    {% endfor %}
+
+    <p>The original document remains unchanged.</p>
+
+</section>
+
+
+<section class="sw-card">
+    <h2>Delete document</h2>
+    <p>Permanently remove the retained original,
+       sanitized copies and associated scan records.</p>
+
+    <form method="POST"
+          action="/documents/{{ redaction.document_id }}/delete">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>
+            <input type="checkbox" required>
+            I confirm permanent deletion.
+        </label>
+
+        <button type="submit" class="sw-btn">
+            Delete document
+        </button>
+    </form>
+</section>
+
+{% endblock %}

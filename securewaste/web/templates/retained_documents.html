@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="sw-pagehead">
+    <h1>Retained Documents</h1>
+    <p>Manage documents stored locally by SecureWaste.</p>
+
+    <a class="sw-btn"
+       href="{{ url_for('documents.upload_page') }}">
+        Upload document
+    </a>
+</header>
+
+{% for entry in entries %}
+
+{% set document = entry.document %}
+
+<section class="sw-card">
+
+    <h2>{{ document.display_name }}</h2>
+
+    <p>Type: {{ document.file_type | upper }}</p>
+    <p>Pages: {{ document.page_count }}</p>
+    <p>Uploaded: {{ document.uploaded_at }}</p>
+    <p>Redactions: {{ document.redaction_count }}</p>
+
+    {% if document.file_type == "pdf" %}
+    <a class="sw-btn"
+       href="{{ url_for('redaction.select_findings',
+                        document_id=document.id) }}">
+        Select findings
+    </a>
+    {% endif %}
+
+    {% for redaction in entry.redactions %}
+
+    <p>
+        Status: {{ redaction.status }}
+        - {{ redaction.created_at }}
+    </p>
+
+    <a href="{{ url_for('redaction.redaction_result',
+                       redaction_id=redaction.id) }}">
+        View result
+    </a>
+
+    {% if redaction.status == "verified" %}
+    <a href="{{ url_for('redaction.download_redaction',
+                       redaction_id=redaction.id) }}">
+        Download sanitized PDF
+    </a>
+    {% endif %}
+
+    {% endfor %}
+
+    <form method="POST"
+          action="{{ url_for('redaction.delete_retained_document',
+                             document_id=document.id) }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>
+            <input type="checkbox" required>
+            Confirm permanent deletion
+        </label>
+
+        <button class="sw-btn" type="submit">
+            Delete document
+        </button>
+
+    </form>
+
+</section>
+
+{% else %}
+
+<section class="sw-card">
+    <h2>No retained documents</h2>
+    <p>Upload a PDF with optional redaction enabled.</p>
+</section>
+
+{% endfor %}
+
+{% endblock %}

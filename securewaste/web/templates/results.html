@@ -105,3 +105,20 @@
     </section>
   </aside>
 </div>
+
+{% if document_id %}
+<section class="sw-card">
+    <h2 class="sw-card-title">PDF Redaction</h2>
+
+    <p class="sw-secondary">
+        Select which sensitive findings to permanently remove
+        from a sanitized copy of your PDF.
+        Your original is retained locally until you delete it.
+    </p>
+
+    <a class="sw-btn"
+       href="{{ url_for('redaction.select_findings', document_id=document_id) }}">
+        Select findings for redaction
+    </a>
+</section>
+{% endif %}

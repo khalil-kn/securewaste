@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<header class="sw-pagehead">
+    <h1>PDF Redaction</h1>
+    <p>Select the sensitive information you want to remove.</p>
+</header>
+
+<section class="sw-card">
+
+    <h2>{{ document.display_name }}</h2>
+
+    <p>The original PDF will remain unchanged.
+       Only a verified sanitized copy will be available for download.</p>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if findings %}
+
+    <form method="POST"
+          action="/documents/{{ document.id }}/redactions">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden"
+               name="scan_id"
+               value="{{ scan_id }}">
+
+        {% for finding in findings %}
+
+        <article class="sw-card">
+
+            <label>
+                <input type="checkbox"
+                       name="finding_ids"
+                       value="{{ finding.id }}">
+
+                <strong>{{ finding.masked_value }}</strong>
+            </label>
+
+            <p>Category: {{ finding.category }}</p>
+            <p>Severity: {{ finding.severity }}</p>
+            <p>Page: {{ finding.page_number }}</p>
+            <p>Occurrences: {{ finding.occurrences }}</p>
+
+            <p>{{ finding.explanation }}</p>
+
+        </article>
+
+        {% endfor %}
+
+        <button type="submit" class="sw-btn">
+            Generate sanitized PDF
+        </button>
+
+    </form>
+
+    {% else %}
+
+        <p>No findings available for redaction.</p>
+
+    {% endif %}
+
+</section>
+
+
+<section class="sw-card">
+    <h2>Delete document</h2>
+    <p>Permanently remove the retained original,
+       sanitized copies and associated scan records.</p>
+
+    <form method="POST"
+          action="/documents/{{ document.id }}/delete">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>
+            <input type="checkbox" required>
+            I confirm permanent deletion.
+        </label>
+
+        <button type="submit" class="sw-btn">
+            Delete document
+        </button>
+    </form>
+</section>
+
+{% endblock %}
