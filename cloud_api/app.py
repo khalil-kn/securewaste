@@ -6,9 +6,11 @@ from collections.abc import Mapping
 
 from flask import Flask, jsonify
 
+from cloud_api.audit import init_audit
 from cloud_api.auth import Credential, init_auth
 from cloud_api.config import Settings
 from cloud_api.routes import bp
+from cloud_api.routes_audit import bp as audit_bp
 from cloud_api.routes_credentials import bp as credentials_bp
 
 # The body of a scan event is metadata only, so it is tiny. Anything larger is refused.
@@ -35,8 +37,10 @@ def create_app(
     if credentials is not None:
         app.config["CLOUD_API_CREDENTIALS"] = dict(credentials)
     init_auth(app)  # must run after app.config.update, before serving requests
+    init_audit(app)
     app.register_blueprint(bp)
     app.register_blueprint(credentials_bp)
+    app.register_blueprint(audit_bp)
 
     @app.after_request
     def prevent_response_caching(response):

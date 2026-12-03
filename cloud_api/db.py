@@ -51,6 +51,7 @@ def insert_scan_event(
     phone_count: int,
     keyword_count: int,
     employee_id: str | None = None,
+    commit: bool = True,
 ) -> dict[str, Any]:
     """Store one scan event and return the stored row."""
     # Never let a malformed identity reach PostgreSQL (would surface as a 500).
@@ -86,7 +87,8 @@ def insert_scan_event(
         raise DuplicateEventError(f"event_id already stored: {event_id}") from exc
     if row is None:
         raise RuntimeError("the database returned no row for the inserted event")
-    connection.commit()
+    if commit:
+        connection.commit()
     return row
 
 

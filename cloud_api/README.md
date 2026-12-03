@@ -319,3 +319,28 @@ The database tests need a reachable database; without `CLOUD_DATABASE_URL` they 
 export CLOUD_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/securewaste_cloud
 pytest cloud_api/tests
 ```
+## Security audit trail (SCRUM-36)
+
+The cloud API records approved security metadata in PostgreSQL.
+
+Apply migration `004_scrum36_audit.sql` before deploying this version
+to an existing database.
+
+The security officer can retrieve audit records through:
+
+`GET /api/v1/audit/events`
+
+The endpoint requires an individual bearer credential with the
+`audit:read` permission.
+
+Supported pagination parameters:
+
+- `limit`: 1-100, default 50.
+- `offset`: 0-10000.
+- `before`: audit event UUID for cursor pagination.
+
+Successful administrative changes and scan insertions are audited
+transactionally. Audit records exclude document content and credentials.
+
+See [Security audit documentation](../docs/security-audit.md)
+for architecture, retention, deployment and known limitations.
