@@ -6,9 +6,10 @@ import os
 from functools import wraps
 from uuid import UUID
 
-from flask import Blueprint, current_app, jsonify, request
+from flask import Blueprint, current_app, g, jsonify, request
 from psycopg import OperationalError
 
+from cloud_api.audit import record_operation_success
 from cloud_api.auth import (
     DEFAULT_MAX_TTL_SECONDS,
     Permission,
@@ -126,7 +127,9 @@ def _admin_required(view):
 
                 response = view(connection, *args, **kwargs)
 
+                record_operation_success(connection)
                 connection.commit()
+                g.operation_audited = True
                 return response
 
         except ManagementError as exc:

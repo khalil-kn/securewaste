@@ -5,9 +5,10 @@ from __future__ import annotations
 import uuid
 from importlib import import_module
 
-from flask import Blueprint, current_app, jsonify, request
+from flask import Blueprint, current_app, g, jsonify, request
 from werkzeug.exceptions import BadRequest
 
+from cloud_api.audit import record_operation_success
 from cloud_api.auth import (
     AuthorizationError,
     Permission,
@@ -82,7 +83,11 @@ def store_scan():
                 phone_count=event.counts["phone"],
                 keyword_count=event.counts["keyword"],
                 employee_id=owner_id,
+                commit=False,
             )
+            record_operation_success(connection)
+            connection.commit()
+            g.operation_audited = True
     except DuplicateEventError:
         try:
             with open_connection(current_app.config["CLOUD_DATABASE_URL"]) as connection:

@@ -26,7 +26,10 @@ from functools import wraps
 from typing import Any, cast
 
 from flask import Flask, current_app, g, jsonify, request
-from werkzeug.exceptions import Forbidden
+from werkzeug.exceptions import Forbidden, ServiceUnavailable
+
+from cloud_api.audit import record_audit
+from cloud_api.audit_repository import AuditAction, AuditOutcome
 
 log = logging.getLogger(__name__)
 
@@ -258,14 +261,35 @@ def require_permission[View: Callable[..., Any]](*needed: Permission) -> Callabl
             try:
                 principal = authenticate_request()
             except AuthenticationError as exc:
+                record_audit(
+                    AuditAction.AUTHENTICATION,
+                    AuditOutcome.FAILURE,
+                    required=False,
+                )
                 log.info("auth rejected: %s", exc)
                 return _unauthorized(str(exc))
+            except ServiceUnavailable:
+                record_audit(
+                    AuditAction.AUTHENTICATION,
+                    AuditOutcome.FAILURE,
+                    required=False,
+                )
+                raise
+
+            g.principal = principal
+            g.employee_id = principal.employee_id
+            g.role = principal.role.value
+
+            record_audit(
+                AuditAction.AUTHENTICATION,
+                AuditOutcome.SUCCESS,
+                actor_id=principal.employee_id,
+            )
+
             if not all(principal.has(p) for p in needed):
                 log.warning("forbidden: role=%s employee=%s", principal.role, principal.employee_id)
                 return _forbidden("this role may not perform this action")
-            g.principal = principal
-            g.employee_id = principal.employee_id  # kept for existing routes
-            g.role = principal.role.value
+
             return view(*args, **kwargs)
 
         return cast("View", wrapper)
