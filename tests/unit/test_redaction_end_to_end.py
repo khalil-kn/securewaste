@@ -1,3 +1,6 @@
+from securewaste.core.security_policy import policy_ruleset_version
+from securewaste.services.policy_sync import refresh_policy
+
 """End-to-end tests for selective PDF redaction."""
 
 from pathlib import Path
@@ -54,6 +57,10 @@ def retained_document(app_factory, tmp_path):
             upload,
             findings,
             utc_now(),
+            ruleset_version=policy_ruleset_version(
+                refresh_policy(app.config),
+                app.config["MIN_CONFIDENCE"],
+            ),
         )
 
     return app, document_id, scan_id, findings, source
@@ -248,6 +255,10 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
             upload,
             findings,
             utc_now(),
+            ruleset_version=policy_ruleset_version(
+                refresh_policy(app.config),
+                app.config["MIN_CONFIDENCE"],
+            ),
         )
 
     selected = next(f for f in findings if f.page_number == 1)

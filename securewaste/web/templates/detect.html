@@ -19,6 +19,16 @@
     {% if error %}<p class="sw-error" role="alert">{{ error }}</p>{% endif %}
     <p class="sw-muted">The scan is rule-based and may miss sensitive information. Do not treat a clean result as proof of safety.</p>
   {% else %}
+    {% if policy_version is defined %}
+      <p class="sw-muted" id="security-policy-version">
+        Security policy:
+        {% if policy_version == 0 %}
+          Local defaults (v0)
+        {% else %}
+          Approved policy v{{ policy_version }}
+        {% endif %}
+      </p>
+    {% endif %}
     {% include "results.html" %}
   {% endif %}
 {% endblock %}

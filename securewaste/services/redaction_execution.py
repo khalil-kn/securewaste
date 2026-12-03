@@ -5,8 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
-from securewaste.core.detection.catalogue import RULESET_VERSION
 from securewaste.core.extraction import extract_pages
+from securewaste.core.security_policy import policy_ruleset_version
 from securewaste.core.upload import Limits
 from securewaste.db.repositories import (
     insert_redaction,
@@ -15,6 +15,7 @@ from securewaste.db.repositories import (
 from securewaste.services.pdf_redaction_workflow import (
     process_pdf_redaction_result,
 )
+from securewaste.services.policy_sync import refresh_policy
 from securewaste.services.scan_persistence import utc_now
 
 
@@ -29,8 +30,12 @@ def execute_redaction(conn, config, document, scan, selected):
     if scan["document_id"] != document["id"]:
         raise ValueError("Invalid scan association")
 
-    if scan["ruleset_version"] != RULESET_VERSION:
-        raise ValueError("Ruleset changed; rescan required")
+    envelope = refresh_policy(config)
+
+    expected_version = policy_ruleset_version(envelope, config["MIN_CONFIDENCE"])
+
+    if scan["ruleset_version"] != expected_version:
+        raise ValueError("Security policy changed; rescan required")
 
     if any(row["scan_id"] != scan["id"] for row in selected):
         raise ValueError("Invalid finding association")
@@ -80,7 +85,7 @@ def execute_redaction(conn, config, document, scan, selected):
         output,
         pages,
         findings,
-        config["KEYWORDS"] or [],
+        envelope["policy"]["keywords"],
         config["MIN_CONFIDENCE"],
         config["HMAC_KEY"],
         limits,

@@ -12,6 +12,7 @@ from cloud_api.config import Settings
 from cloud_api.routes import bp
 from cloud_api.routes_audit import bp as audit_bp
 from cloud_api.routes_credentials import bp as credentials_bp
+from cloud_api.routes_policy import bp as policy_bp
 
 # The body of a scan event is metadata only, so it is tiny. Anything larger is refused.
 MAX_REQUEST_BYTES = 8 * 1024
@@ -41,6 +42,7 @@ def create_app(
     app.register_blueprint(bp)
     app.register_blueprint(credentials_bp)
     app.register_blueprint(audit_bp)
+    app.register_blueprint(policy_bp)
 
     @app.after_request
     def prevent_response_caching(response):

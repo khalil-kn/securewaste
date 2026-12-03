@@ -21,11 +21,20 @@ from securewaste.core.extraction import PageText, extract_pages
 from securewaste.core.upload import Limits
 
 
-def _build_rules(keywords: list[str]):
-    rules = [EmailRule(), PhoneRule(), PaymentCardRule(), IbanRule(), SecretRule(), ConfidentialityLabelRule()]
+def _build_rules(keywords: list[str], categories=None):
+    available = [
+        ("email", EmailRule()),
+        ("phone", PhoneRule()),
+        ("payment_card", PaymentCardRule()),
+        ("iban", IbanRule()),
+        ("secret", SecretRule()),
+        ("confidentiality_label", ConfidentialityLabelRule()),
+    ]
+
     if keywords:
-        rules.append(KeywordRule(keywords))
-    return rules
+        available.append(("keyword", KeywordRule(keywords)))
+
+    return [rule for category, rule in available if categories is None or category in categories]
 
 
 def detect_pages(
@@ -33,11 +42,27 @@ def detect_pages(
     keywords: list[str],
     min_confidence: float,
     hmac_key: bytes,
+    *,
+    policy: dict | None = None,
 ) -> list:
     """Run detection over already-extracted pages; findings never contain raw values (ST-01)."""
+    if policy is not None:
+        keywords = policy["keywords"]
+
+    # Always run all available masking rules.
     rules = _build_rules(keywords)
     engine = DetectionEngine(rules, min_confidence, hmac_key)
-    return engine.scan(pages)
+    findings = engine.scan(pages)
+
+    if policy is not None:
+        allowed = set(policy["categories"])
+
+        findings = [finding for finding in findings if finding.category.value in allowed]
+
+        for finding in findings:
+            finding.recommendation = policy["recommendations"][finding.category.value]
+
+    return findings
 
 
 def scan_file(
@@ -47,7 +72,9 @@ def scan_file(
     keywords: list[str],
     min_confidence: float,
     hmac_key: bytes,
+    *,
+    policy: dict | None = None,
 ) -> tuple[list, list[PageText]]:
     """Extract text (reusing issue #4's extract_pages) then detect. Returns (findings, pages)."""
     pages = extract_pages(path, file_type, limits)
-    return detect_pages(pages, keywords, min_confidence, hmac_key), pages
+    return detect_pages(pages, keywords, min_confidence, hmac_key, policy=policy), pages

@@ -52,18 +52,20 @@ class Permission(StrEnum):
     SCAN_READ_ALL = "scan:read:all"
     SCAN_STATS_READ = "scan:stats:read"  # aggregate statistics over authorized scan records
     AUDIT_READ = "audit:read"
+    POLICY_READ = "policy:read"
     USER_ADMIN = "user:admin"
 
 
 # Single source of truth for least privilege. PROPOSAL: confirm with Jawed and Nour.
 ROLE_PERMISSIONS: Mapping[Role, frozenset[Permission]] = {
-    Role.EMPLOYEE: frozenset({Permission.SCAN_CREATE, Permission.SCAN_READ_OWN}),
+    Role.EMPLOYEE: frozenset({Permission.SCAN_CREATE, Permission.SCAN_READ_OWN, Permission.POLICY_READ}),
     Role.SECURITY_OFFICER: frozenset(
         {
             Permission.SCAN_READ_OWN,
             Permission.SCAN_READ_ALL,
             Permission.SCAN_STATS_READ,
             Permission.AUDIT_READ,
+            Permission.POLICY_READ,
         }
     ),
     Role.ADMIN: frozenset(
@@ -73,6 +75,7 @@ ROLE_PERMISSIONS: Mapping[Role, frozenset[Permission]] = {
             Permission.SCAN_READ_ALL,
             Permission.SCAN_STATS_READ,
             Permission.USER_ADMIN,
+            Permission.POLICY_READ,
         }
     ),
 }

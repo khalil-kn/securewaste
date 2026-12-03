@@ -9,10 +9,12 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from securewaste.core.errors import ExtractionFailed, UploadRejected
 from securewaste.core.ml_classifier import predict_classification_v3_dict
 from securewaste.core.risk import assess
+from securewaste.core.security_policy import policy_ruleset_version
 from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.connection import get_db
 from securewaste.services.classify_service import risk_guidance
 from securewaste.services.detect_service import scan_file
+from securewaste.services.policy_sync import refresh_policy
 from securewaste.services.redaction_retention import retain_pdf_for_redaction
 from securewaste.services.scan_persistence import utc_now
 from securewaste.services.sync_service import sync_scan
@@ -84,6 +86,8 @@ def upload_document():
 
         # 3. Extract text and detect sensitive information.
         try:
+            envelope = refresh_policy(config)
+            policy = envelope["policy"]
             findings, pages = scan_file(
                 destination,
                 destination.suffix.lower().lstrip("."),
@@ -91,6 +95,7 @@ def upload_document():
                 config["KEYWORDS"] or [],
                 config["MIN_CONFIDENCE"],
                 config["HMAC_KEY"],
+                policy=policy,
             )
 
         except ExtractionFailed as error:
@@ -134,6 +139,7 @@ def upload_document():
                     result,
                     findings,
                     started_at,
+                    ruleset_version=policy_ruleset_version(envelope, config["MIN_CONFIDENCE"]),
                 )
             except (OSError, ValueError, sqlite3.Error) as error:
                 current_app.logger.warning(
@@ -149,6 +155,7 @@ def upload_document():
         return render_template(
             "detect.html",
             findings=findings,
+            policy_version=envelope["version"],
             classification=classification,
             risk=risk,
             sync=sync,
