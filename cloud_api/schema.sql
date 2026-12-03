@@ -36,3 +36,9 @@ CREATE INDEX IF NOT EXISTS scan_events_received_at_idx ON scan_events (received_
 
 -- Owner-scoped reads and investigations.
 CREATE INDEX IF NOT EXISTS scan_events_employee_id_idx ON scan_events (employee_id);
+
+-- The paginated history is read newest first, optionally restricted to one owner.
+CREATE INDEX IF NOT EXISTS scan_events_event_timestamp_idx
+    ON scan_events (event_timestamp DESC);
+CREATE INDEX IF NOT EXISTS scan_events_employee_timestamp_idx
+    ON scan_events (employee_id, event_timestamp DESC);
