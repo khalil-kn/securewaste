@@ -62,12 +62,12 @@ def test_reading_requires_authentication(client):
 
 
 def test_without_configured_credentials_every_write_is_refused(migrated_database, valid_payload):
-    app = create_app(Settings(database_url=migrated_database), credentials={})
+    app = create_app(Settings(database_url=migrated_database, auth_mode="environment"), credentials={})
     assert app.test_client().post(SCANS, json=valid_payload).status_code == 401
 
 
 def test_the_health_endpoint_stays_public_without_credentials(migrated_database):
-    app = create_app(Settings(database_url=migrated_database), credentials={})
+    app = create_app(Settings(database_url=migrated_database, auth_mode="environment"), credentials={})
     assert app.test_client().get("/health").status_code == 200
 
 
@@ -167,13 +167,13 @@ def test_auth_failures_are_not_cacheable(client, valid_payload):
 def test_a_malformed_credential_list_stops_the_application(migrated_database, monkeypatch):
     monkeypatch.setenv("CLOUD_API_CREDENTIALS", "plain-token:employee")  # the old, insecure format
     with pytest.raises(AuthConfigError):
-        create_app(Settings(database_url=migrated_database))
+        create_app(Settings(database_url=migrated_database, auth_mode="environment"))
 
 
 def test_credentials_are_loaded_from_the_environment(migrated_database, monkeypatch, auth_tokens, valid_payload):
     token, entry = auth_tokens["employee_a"]
     monkeypatch.setenv("CLOUD_API_CREDENTIALS", entry)
-    app = create_app(Settings(database_url=migrated_database))
+    app = create_app(Settings(database_url=migrated_database, auth_mode="environment"))
     response = app.test_client().post(
         SCANS, json={**valid_payload, "risk": "Critical"}, headers={"Authorization": f"Bearer {token}"}
     )

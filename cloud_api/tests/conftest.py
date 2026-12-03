@@ -71,7 +71,7 @@ def credentials(auth_tokens):
 @pytest.fixture
 def app(migrated_database: str, credentials):
     """The cloud API, wired to the test database and to the test credentials."""
-    return create_app(Settings(database_url=migrated_database), credentials=credentials)
+    return create_app(Settings(database_url=migrated_database, auth_mode="environment"), credentials=credentials)
 
 
 @pytest.fixture
