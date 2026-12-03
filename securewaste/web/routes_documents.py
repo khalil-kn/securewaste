@@ -8,6 +8,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from securewaste.core.errors import ExtractionFailed, UploadRejected
 from securewaste.core.ml_classifier import predict_classification_v3_dict
+from securewaste.core.risk import assess
 from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.connection import get_db
 from securewaste.services.classify_service import risk_guidance
@@ -115,8 +116,12 @@ def upload_document():
             current_app.logger.warning("Document classification unavailable: %s", type(error).__name__)
             classification = None
 
-        # 5. Optional metadata-only sync. A cloud failure never hides the local result.
-        sync = sync_scan(config, classification, findings)
+        # 5. Document risk comes from the findings only, so it exists even when classification fails.
+        #    It is shown and synced only once approved (RISK_APPROVED); until then it stays absent.
+        risk = assess(findings).to_dict() if config["RISK_APPROVED"] else None
+
+        # 6. Optional metadata-only sync. A cloud failure never hides the local result.
+        sync = sync_scan(config, classification, findings, risk)
 
         document_id = None
 
@@ -140,11 +145,12 @@ def upload_document():
                     error="Unable to prepare PDF for redaction.",
                 ), 500
 
-        # 6. Display masked findings, classification and the sync status.
+        # 7. Display local results, risk and sync status.
         return render_template(
             "detect.html",
             findings=findings,
             classification=classification,
+            risk=risk,
             sync=sync,
             document_id=document_id,
             error=None,
