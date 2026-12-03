@@ -12,6 +12,8 @@ def retain_pdf_for_redaction(
     upload,
     findings,
     started_at,
+    *,
+    ruleset_version=RULESET_VERSION,
 ):
     """Preserve an original PDF and persist its masked findings."""
 
@@ -33,7 +35,7 @@ def retain_pdf_for_redaction(
             upload,
             findings,
             started_at,
-            RULESET_VERSION,
+            ruleset_version,
         )
 
     except BaseException:

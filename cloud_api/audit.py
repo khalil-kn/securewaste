@@ -108,10 +108,14 @@ _OPERATION_ACTIONS = {
     "credential_management.rotate": AuditAction.CREDENTIAL_ROTATE,
     "credential_management.revoke": AuditAction.CREDENTIAL_REVOKE,
     "security_audit.list_events": AuditAction.AUDIT_READ,
+    "security_policy.read_policy": AuditAction.POLICY_READ,
+    "security_policy.update_policy": AuditAction.POLICY_UPDATE,
 }
 
 
 def current_operation() -> AuditAction | None:
+    if request.method == "OPTIONS":
+        return None
     return _OPERATION_ACTIONS.get(request.endpoint)
 
 
