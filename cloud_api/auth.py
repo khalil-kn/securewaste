@@ -47,6 +47,7 @@ class Permission(StrEnum):
     SCAN_CREATE = "scan:create"  # store a scan event owned by the caller
     SCAN_READ_OWN = "scan:read:own"
     SCAN_READ_ALL = "scan:read:all"
+    SCAN_STATS_READ = "scan:stats:read"  # aggregate statistics over authorized scan records
     AUDIT_READ = "audit:read"
     USER_ADMIN = "user:admin"
 
@@ -54,12 +55,20 @@ class Permission(StrEnum):
 # Single source of truth for least privilege. PROPOSAL: confirm with Jawed and Nour.
 ROLE_PERMISSIONS: Mapping[Role, frozenset[Permission]] = {
     Role.EMPLOYEE: frozenset({Permission.SCAN_CREATE, Permission.SCAN_READ_OWN}),
-    Role.SECURITY_OFFICER: frozenset({Permission.SCAN_READ_OWN, Permission.SCAN_READ_ALL, Permission.AUDIT_READ}),
+    Role.SECURITY_OFFICER: frozenset(
+        {
+            Permission.SCAN_READ_OWN,
+            Permission.SCAN_READ_ALL,
+            Permission.SCAN_STATS_READ,
+            Permission.AUDIT_READ,
+        }
+    ),
     Role.ADMIN: frozenset(
         {
             Permission.SCAN_CREATE,
             Permission.SCAN_READ_OWN,
             Permission.SCAN_READ_ALL,
+            Permission.SCAN_STATS_READ,
             Permission.USER_ADMIN,
         }
     ),
@@ -274,6 +283,26 @@ def authorize_employee_access(target_employee_id: str) -> None:
     if principal.has(Permission.SCAN_READ_OWN) and _canonical(target_employee_id) == principal.employee_id:
         return
     raise AuthorizationError("you may not access another employee's data")
+
+
+def resolve_read_scope(requested_employee_id: str | None = None) -> list[str] | None:
+    """Resolve the set of employees whose records the caller may read.
+
+    Returns None for "every authorized record" (the caller holds SCAN_READ_ALL) or the list of
+    employee ids the query is restricted to. The caller's own identity always defines the
+    scope: a caller without SCAN_READ_ALL is limited to their own records, and asking for
+    another employee is refused with 403 instead of being silently narrowed.
+    """
+    principal = current_principal()
+    requested = _canonical(requested_employee_id) if requested_employee_id is not None else None
+    if requested_employee_id is not None and requested is None:
+        raise AuthorizationError("employee_id must be a UUID")
+    if principal.has(Permission.SCAN_READ_ALL):
+        return None if requested is None else [requested]
+    # Own records only. Asking for somebody else is an authorization error, not a filter.
+    if requested is not None and requested != principal.employee_id:
+        raise AuthorizationError("you may not access another employee's data")
+    return [principal.employee_id]
 
 
 # --------------------------------------------------------------------------- #
