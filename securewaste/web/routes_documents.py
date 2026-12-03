@@ -1,5 +1,6 @@
 """Document upload, scanning, and V3 classification routes."""
 
+import sqlite3
 from pathlib import Path
 
 from flask import Blueprint, current_app, render_template, request
@@ -8,8 +9,11 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from securewaste.core.errors import ExtractionFailed, UploadRejected
 from securewaste.core.ml_classifier import predict_classification_v3_dict
 from securewaste.core.upload import Limits, validate_upload
+from securewaste.db.connection import get_db
 from securewaste.services.classify_service import risk_guidance
 from securewaste.services.detect_service import scan_file
+from securewaste.services.redaction_retention import retain_pdf_for_redaction
+from securewaste.services.scan_persistence import utc_now
 from securewaste.services.sync_service import sync_scan
 
 bp = Blueprint("documents", __name__)
@@ -48,6 +52,7 @@ def upload_document():
     )
 
     destination = None
+    started_at = utc_now()
 
     try:
         # Read at most the upload limit plus one byte.
@@ -59,6 +64,13 @@ def upload_document():
             data=data,
             limits=limits,
         )
+
+        # Optional PDF redaction must not be requested for TXT files.
+        if request.form.get("redact_pdf") == "yes" and result.file_type != "pdf":
+            return render_template(
+                "upload.html",
+                error="PDF redaction is only supported for PDF files.",
+            ), 400
 
         # Step 2: Store the document securely.
         storage_dir = Path(config["STORAGE_DIR"]) / "tmp"
@@ -106,12 +118,35 @@ def upload_document():
         # 5. Optional metadata-only sync. A cloud failure never hides the local result.
         sync = sync_scan(config, classification, findings)
 
+        document_id = None
+
+        if request.form.get("redact_pdf") == "yes" and findings:
+            try:
+                document_id, scan_id = retain_pdf_for_redaction(
+                    get_db(),
+                    destination,
+                    config["STORAGE_DIR"],
+                    result,
+                    findings,
+                    started_at,
+                )
+            except (OSError, ValueError, sqlite3.Error) as error:
+                current_app.logger.warning(
+                    "PDF retention failed: %s",
+                    type(error).__name__,
+                )
+                return render_template(
+                    "upload.html",
+                    error="Unable to prepare PDF for redaction.",
+                ), 500
+
         # 6. Display masked findings, classification and the sync status.
         return render_template(
             "detect.html",
             findings=findings,
             classification=classification,
             sync=sync,
+            document_id=document_id,
             error=None,
         ), 200
 

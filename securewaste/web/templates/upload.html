@@ -1,6 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}Upload and scan{% endblock %}
+{% block title %}Upload and scan
+<section class="sw-card">
+    <a class="sw-btn"
+       href="{{ url_for('redaction.retained_documents') }}">
+        Manage retained documents
+    </a>
+</section>
+
+{% endblock %}
 
 {% block content %}
 <header class="sw-pagehead">
@@ -46,6 +54,23 @@
           required
           aria-describedby="limits"
         >
+        <div class="sw-stack">
+          <label for="redact_pdf">
+            <input
+              type="checkbox"
+              id="redact_pdf"
+              name="redact_pdf"
+              value="yes"
+            >
+            Create a redacted PDF (optional)
+          </label>
+          <p class="sw-secondary">
+            PDF files only. SecureWaste will attempt to remove detected
+            sensitive text and verify the output. Redaction may fail for
+            unsupported PDF content. Your original PDF will be retained locally until you delete it. Always review the exported document.
+          </p>
+        </div>
+
         <div class="sw-actions">
           <button class="sw-btn sw-btn-primary" type="submit">Scan document</button>
         </div>

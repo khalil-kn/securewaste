@@ -18,7 +18,13 @@ class PageText:
     text: str
 
 
-def extract_pages(path: Path, file_type: Literal["pdf", "txt"], limits: Limits) -> list[PageText]:
+def extract_pages(
+    path: Path,
+    file_type: Literal["pdf", "txt"],
+    limits: Limits,
+    *,
+    allow_empty_text: bool = False,
+) -> list[PageText]:
     """Return one result per page or raise ExtractionFailed."""
     path = Path(path)
     if file_type == "txt":
@@ -52,6 +58,6 @@ def extract_pages(path: Path, file_type: Literal["pdf", "txt"], limits: Limits) 
     except (OSError, RuntimeError, ValueError, pymupdf.FileDataError) as exc:
         raise ExtractionFailed("EXTRACTION_ERROR") from exc
 
-    if not any(page.text.strip() for page in pages):
+    if not allow_empty_text and not any(page.text.strip() for page in pages):
         raise ExtractionFailed("NO_TEXT_LAYER")
     return pages

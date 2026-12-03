@@ -14,6 +14,7 @@ from securewaste.web import (
     routes_dashboard,
     routes_detect,
     routes_documents,
+    routes_redaction,
     security,
 )
 
@@ -35,6 +36,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     # One blueprint per file: teammates add routes in their own file without touching this one.
     app.register_blueprint(routes_dashboard.bp)
     app.register_blueprint(routes_documents.bp)
+    app.register_blueprint(routes_redaction.bp)
     app.register_blueprint(routes_api.bp)
     app.register_blueprint(routes_detect.bp)
     return app
