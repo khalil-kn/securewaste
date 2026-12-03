@@ -42,3 +42,41 @@ CREATE INDEX IF NOT EXISTS scan_events_event_timestamp_idx
     ON scan_events (event_timestamp DESC);
 CREATE INDEX IF NOT EXISTS scan_events_employee_timestamp_idx
     ON scan_events (employee_id, event_timestamp DESC);
+-- SCRUM-34: persistent employee identities and hashed credentials.
+
+CREATE TABLE IF NOT EXISTS employees (
+    employee_id UUID PRIMARY KEY,
+    role TEXT NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    CONSTRAINT employees_role_check
+        CHECK (role IN ('employee', 'admin', 'security_officer'))
+);
+
+CREATE TABLE IF NOT EXISTS employee_credentials (
+    credential_id UUID PRIMARY KEY,
+    employee_id UUID NOT NULL
+        REFERENCES employees(employee_id) ON DELETE RESTRICT,
+    token_hash TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at TIMESTAMPTZ NOT NULL,
+    revoked_at TIMESTAMPTZ,
+
+    CONSTRAINT credentials_hash_check
+        CHECK (token_hash ~ '^[0-9a-f]{64}$'),
+
+    CONSTRAINT credentials_expiry_check
+        CHECK (expires_at > created_at),
+
+    CONSTRAINT credentials_revocation_check
+        CHECK (revoked_at IS NULL OR revoked_at >= created_at)
+);
+
+CREATE INDEX IF NOT EXISTS employee_credentials_owner_idx
+    ON employee_credentials (employee_id);
+
+CREATE INDEX IF NOT EXISTS employee_credentials_expiry_idx
+    ON employee_credentials (expires_at)
+    WHERE revoked_at IS NULL;

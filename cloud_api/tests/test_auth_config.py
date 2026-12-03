@@ -97,3 +97,30 @@ def test_script_refuses_admin_without_the_flag():
 
 def test_script_refuses_a_lifetime_above_the_cap():
     assert _run_script(EMP, "employee", "--ttl-days", "365").returncode != 0
+
+
+def test_database_authentication_is_default():
+    from cloud_api.config import Settings
+
+    assert Settings(database_url="").auth_mode == "database"
+    assert Settings.from_env({}).auth_mode == "database"
+
+
+def test_legacy_authentication_requires_explicit_selection():
+    from cloud_api.config import Settings
+
+    settings = Settings.from_env(
+        {
+            "CLOUD_AUTH_MODE": "environment",
+        }
+    )
+
+    assert settings.auth_mode == "environment"
+
+
+def test_default_database_mode_requires_database_url():
+    from cloud_api.app import create_app
+    from cloud_api.config import Settings
+
+    with pytest.raises(AuthConfigError):
+        create_app(Settings(database_url=""))

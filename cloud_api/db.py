@@ -27,7 +27,7 @@ class DuplicateEventError(Exception):
 
 def connect(database_url: str) -> psycopg.Connection[dict[str, Any]]:
     """Open a connection that returns rows as dicts."""
-    return psycopg.Connection[dict[str, Any]].connect(database_url, row_factory=dict_row)
+    return psycopg.Connection[dict[str, Any]].connect(database_url, row_factory=dict_row, connect_timeout=5)
 
 
 @contextmanager

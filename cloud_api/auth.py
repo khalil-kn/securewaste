@@ -184,10 +184,20 @@ def credentials_from_env() -> dict[str, Credential]:
 
 def init_auth(app: Flask) -> None:
     """Load credentials (fail fast) and register the 403 JSON handler. Call once in the app factory."""
-    if "CLOUD_API_CREDENTIALS" not in app.config:
-        app.config["CLOUD_API_CREDENTIALS"] = credentials_from_env()
-    if not app.config["CLOUD_API_CREDENTIALS"]:
-        log.warning("no valid credentials configured: every protected request will be refused")
+    mode = app.config.get("CLOUD_AUTH_MODE", "database")
+
+    if mode not in {"environment", "database"}:
+        raise AuthConfigError("invalid authentication mode")
+
+    if mode == "database":
+        if not app.config.get("CLOUD_DATABASE_URL"):
+            raise AuthConfigError("database authentication requires a database URL")
+        app.config["CLOUD_API_CREDENTIALS"] = {}
+    else:
+        if "CLOUD_API_CREDENTIALS" not in app.config:
+            app.config["CLOUD_API_CREDENTIALS"] = credentials_from_env()
+        if not app.config["CLOUD_API_CREDENTIALS"]:
+            log.warning("no valid credentials configured: every protected request will be refused")
 
     @app.errorhandler(AuthorizationError)
     def _handle_forbidden(error: AuthorizationError):  # noqa: ANN202
@@ -207,6 +217,28 @@ def authenticate_request() -> Principal:
         raise AuthenticationError(_INVALID)
 
     presented = hash_token(token)
+
+    if current_app.config.get("CLOUD_AUTH_MODE") == "database":
+        from psycopg import OperationalError
+        from werkzeug.exceptions import ServiceUnavailable
+
+        from cloud_api.credential_repository import lookup_credential
+        from cloud_api.db import open_connection
+
+        try:
+            with open_connection(current_app.config["CLOUD_DATABASE_URL"]) as connection:
+                row = lookup_credential(connection, presented)
+        except OperationalError:
+            raise ServiceUnavailable("database_unavailable") from None
+
+        if row is None:
+            raise AuthenticationError(_INVALID)
+
+        return Principal(
+            employee_id=str(row["employee_id"]),
+            role=Role(row["role"]),
+        )
+
     match: Credential | None = None
     # Scan every entry with a constant-time compare; no early exit.
     for stored_hash, credential in current_app.config.get("CLOUD_API_CREDENTIALS", {}).items():

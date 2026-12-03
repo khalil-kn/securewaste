@@ -21,6 +21,7 @@ class Settings:
     database_url: str
     host: str = DEFAULT_HOST
     port: int = DEFAULT_PORT
+    auth_mode: str = "database"
 
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> Settings:
@@ -34,4 +35,5 @@ class Settings:
             database_url=env.get("CLOUD_DATABASE_URL", "").strip(),
             host=env.get("CLOUD_API_HOST", DEFAULT_HOST).strip() or DEFAULT_HOST,
             port=port,
+            auth_mode=env.get("CLOUD_AUTH_MODE", "database").strip(),
         )

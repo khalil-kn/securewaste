@@ -9,6 +9,7 @@ from flask import Flask, jsonify
 from cloud_api.auth import Credential, init_auth
 from cloud_api.config import Settings
 from cloud_api.routes import bp
+from cloud_api.routes_credentials import bp as credentials_bp
 
 # The body of a scan event is metadata only, so it is tiny. Anything larger is refused.
 MAX_REQUEST_BYTES = 8 * 1024
@@ -29,11 +30,13 @@ def create_app(
     app.config.update(
         MAX_CONTENT_LENGTH=MAX_REQUEST_BYTES,
         CLOUD_DATABASE_URL=settings.database_url,
+        CLOUD_AUTH_MODE=settings.auth_mode,
     )
     if credentials is not None:
         app.config["CLOUD_API_CREDENTIALS"] = dict(credentials)
     init_auth(app)  # must run after app.config.update, before serving requests
     app.register_blueprint(bp)
+    app.register_blueprint(credentials_bp)
 
     @app.after_request
     def prevent_response_caching(response):
@@ -43,5 +46,14 @@ def create_app(
     @app.errorhandler(413)
     def payload_too_large(_error):
         return jsonify({"error": "payload_too_large", "message": "the request body is too large"}), 413
+
+    @app.errorhandler(503)
+    def service_unavailable(_error):
+        return jsonify(
+            {
+                "error": "database_unavailable",
+                "message": "the service is temporarily unavailable",
+            }
+        ), 503
 
     return app
