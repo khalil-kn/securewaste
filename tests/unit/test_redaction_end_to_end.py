@@ -1,6 +1,3 @@
-from securewaste.core.security_policy import policy_ruleset_version
-from securewaste.services.policy_sync import refresh_policy
-
 """End-to-end tests for selective PDF redaction."""
 
 from pathlib import Path
@@ -8,10 +5,12 @@ from pathlib import Path
 import pymupdf
 import pytest
 
+from securewaste.core.security_policy import policy_ruleset_version
 from securewaste.core.upload import Limits, validate_upload
 from securewaste.db.connection import get_db
 from securewaste.db.repositories import get_redaction
 from securewaste.services.detect_service import scan_file
+from securewaste.services.policy_sync import refresh_policy
 from securewaste.services.redaction_retention import (
     retain_pdf_for_redaction,
 )
