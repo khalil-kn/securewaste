@@ -178,7 +178,6 @@ def test_a06_redaction_end_to_end_on_a_real_multi_page_pdf(scan, app_factory):
     assert hashlib.sha256(HR.read_bytes()).hexdigest().startswith("9b64630daa365ec4")  # original unchanged
 
 
-@pytest.mark.xfail(reason="D1: fixed on branch fix/scrum-40-db-auto-init; remove this marker once it is merged")
 def test_a06_redaction_on_a_fresh_install_without_init_db(app_factory, tmp_path):
     from securewaste import create_app
 
