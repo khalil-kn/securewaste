@@ -13,6 +13,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 
+from scripts.make_fixtures import make_fixtures
 from securewaste.core.ml_classifier import MODEL_PATH
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
@@ -76,6 +77,8 @@ def test_a01_bad_inputs_fail_safely(scan, name, data, config, status):
 
 
 def test_a01_image_only_pdf_is_refused_with_a_clear_status(scan):
+    if not (FIXTURES / "image_only.pdf").exists():  # generated, git-ignored fixture
+        make_fixtures()
     # OCR is out of MVP scope: a PDF without a text layer is refused (NO_TEXT_LAYER -> 422), never scanned as empty.
     response, html, _ = scan("scan.pdf", (FIXTURES / "image_only.pdf").read_bytes())
     assert response.status_code == 422 and "Traceback" not in html

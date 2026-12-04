@@ -253,6 +253,10 @@ def render(results: dict) -> str:
 
 
 def main() -> None:
+    if not (FIXTURES / "image_only.pdf").exists():  # generated, git-ignored fixture
+        from scripts.make_fixtures import make_fixtures
+
+        make_fixtures()
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         results = {
