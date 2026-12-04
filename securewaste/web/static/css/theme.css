@@ -62,6 +62,8 @@
 .sw-rail-end form button { width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--sw-text-muted); cursor: pointer; }
 .sw-rail-end form button:hover { color: var(--sw-text); }
 .sw-theme-float { position: fixed; top: var(--sw-space-3); right: var(--sw-space-3); width: 40px; border: 1px solid var(--sw-border); border-radius: var(--sw-radius-pill); background: var(--sw-surface); }
+.sw-theme-float { height: 40px; }
+.sw-theme-float .sw-theme { width: 100%; height: 100%; }
 .sw-rail-sep { width: 24px; height: 1px; margin: 6px 0; background: var(--sw-divider); }
 .sw-role { max-width: 56px; padding: 0 2px; font-size: 0.625rem; line-height: 1.2; text-align: center; color: var(--sw-text-muted); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
