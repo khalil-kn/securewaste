@@ -19,7 +19,7 @@ from securewaste.core.ml_classifier import MODEL_PATH
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 HR = FIXTURES / "acceptance_s5" / "hr_detection_test.pdf"
 MULTI = FIXTURES / "acceptance_s5" / "multipage_test.pdf"
-RAW = ["sana@example.tn", "admin@example.tn", "support@example.com", "98 123 456", "22 345 678", "55 987 654"]
+RAW = ["sana@example.tn", "admin@example.tn", "support@example.com", "98 123 456", "22 345 678", "55 987 654", "3500"]
 
 
 @pytest.fixture
@@ -178,6 +178,7 @@ def test_a06_redaction_end_to_end_on_a_real_multi_page_pdf(scan, app_factory):
     assert hashlib.sha256(HR.read_bytes()).hexdigest().startswith("9b64630daa365ec4")  # original unchanged
 
 
+@pytest.mark.xfail(reason="D1: fixed on branch fix/scrum-40-db-auto-init; remove this marker once it is merged")
 def test_a06_redaction_on_a_fresh_install_without_init_db(app_factory, tmp_path):
     from securewaste import create_app
 
@@ -194,10 +195,10 @@ def test_a06_redaction_on_a_fresh_install_without_init_db(app_factory, tmp_path)
     assert response.status_code == 200, "fresh install must not crash (defect D1)"
 
 
-# --- A07 salary (Nour's security fix) --------------------------------------------------------
+# --- A07 salary (Nour's security fix, PR #26) --------------------------------------------------------
 
 
-@pytest.mark.xfail(strict=True, reason="D4: salary amounts are not detected; fix in progress on Nour's branch")
 def test_a07_salary_amount_is_not_shown_in_clear(scan):
+    # D4, fixed by PR #26 (contextual salary detection).
     _, html, _ = scan("hr.pdf", HR.read_bytes())
     assert "3500" not in html

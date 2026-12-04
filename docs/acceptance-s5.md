@@ -1,12 +1,12 @@
 # End-to-end acceptance and regression (SCRUM-38)
 
-Owner: Khalil Knaissi · Date: 4 Dec 2026 · Status: **not ready to close**: 2 high defects open (D4, D8)
+Owner: Khalil Knaissi · Date: 4 Dec 2026 · Status: **not ready to close**: 1 high defect open (D8); D1, D3, D5 fixes in review
 
 ## 1. Release candidate and environment
 
 | Item | Value |
 |---|---|
-| Candidate | `main` @ `42dd7fb` (4 Dec 2026). Fixes tested on top of it: local branch `integration/s5-local` |
+| Candidate | `main` @ `42dd7fb`, re-tested on `main` @ `b0cbfb1` (adds PR #26, salary detection). Fixes tested on top: branches `fix/scrum-40-*` |
 | Environment | Linux x86-64, Python 3.13.18, SQLite 3.53.1, PostgreSQL 16.15 (isolated local DB, time zone Africa/Tunis) |
 | Configuration | Defaults (10 MB, 100 pages, 2 M characters), risk on, model baseline-v1. No secret values recorded |
 | Setup | `pip install -r requirements-dev.txt`, `psql … < cloud_api/schema.sql`, `pytest -q`, `ruff check .` |
@@ -17,7 +17,8 @@ Owner: Khalil Knaissi · Date: 4 Dec 2026 · Status: **not ready to close**: 2 h
 | Run | Tests | Passed | Failed | Notes |
 |---|---|---|---|---|
 | `main` `42dd7fb` + new acceptance tests (`test/scrum-38-acceptance`) | 717 | 712 | 4 | 3 = D3 (time zone), 1 = D1 (fresh install); plus A07 expected failure (D4) |
-| `integration/s5-local` = acceptance branch + fixes D1, D3, D5 | 748 | 747 | 0 | 1 expected failure: A07 salary (D4, Nour's fix not merged) |
+| `integration/s5-local` = acceptance branch + fixes D1, D3, D5 | 748 | 747 | 0 | 1 expected failure: A07 salary (D4, Nour's fix not merged yet) |
+| `main` `b0cbfb1` (with PR #26) + acceptance + fixes D1, D3, D5 | 761 | 761 | 0 | A07 now passes: salary masked on the page and removed from the redacted PDF |
 | `ruff check .` / `ruff format --check .` | – | clean | – | on both. Runs started from a clean checkout (generated fixtures deleted) |
 
 New files: `tests/acceptance/test_s5_acceptance.py`, fixtures in `tests/fixtures/acceptance_s5/` (F01 2-page
@@ -35,7 +36,7 @@ Expected results were written before testing (fixture README). "Auto" = automate
 | A04 | Model fallback | Missing / empty model file; prediction exception | Findings kept, fallback or "unavailable" shown explicitly | As expected, committed model untouched | Pass | Auto `test_a04_*` |
 | A05 | Independent risk | F02 (label Highly Confidential, few findings); AWS key text | Risk follows findings | F02 Low; key text Critical | Pass | Auto `test_a05_*`; unit `test_risk*.py` |
 | A06 | Redaction | F01 (2 pages, repeated e-mail) | Selected values absent from downloaded copy, 2 pages, original unchanged; works on fresh install | All selected values absent; **fresh install → HTTP 500** | **Fail → fixed** (D1) | Auto `test_a06_*`; 11 redaction test files |
-| A07 | Salary regression | F01 (`Salary: 3500 TND`) | Amount not shown in clear | `3500` visible in masked context | **Fail** (D4, open) | Auto `test_a07_*` (expected failure until Nour's fix) |
+| A07 | Salary regression | F01 (`Salary: 3500 TND`) | Amount not shown in clear, removed by redaction | `42dd7fb`: `3500` visible. `b0cbfb1` (PR #26): masked and removed from the redacted PDF | **Pass** after PR #26 | Auto `test_a07_*`, `test_a06_*` |
 | A08 | Authenticated sync | Event with valid credential | Stored; only approved metadata sent | As expected | Pass | `test_a_valid_scan_is_stored`, `test_outgoing_request_contains_only_allowed_metadata` |
 | A09 | Duplicate event | Same `event_id` twice | 409 `duplicate_event`, one row | As expected | Pass | `test_scans.py`, `test_a_duplicate_event_is_still_a_conflict_for_the_same_employee` |
 | A10 | Invalid credentials | Missing, unknown, expired, revoked | 401/403, same answer; local scan still works | As expected | Pass | `test_auth.py` (32), `test_credential_lifecycle.py` (22) |
@@ -55,7 +56,7 @@ after fix D3.
 | D1 | High | Fresh install: choosing "redact this PDF" before `flask init-db` → HTTP 500 | `test_a06_redaction_on_a_fresh_install_without_init_db` | Khalil | Fixed on `fix/scrum-40-db-auto-init` (local, needs review) |
 | D2 | ? | A PDF with Content Credentials was reported as rejected | Not reproducible with F01/F02 or a generated PDF with embedded files / owner-only encryption | Reporter + Nour | Need the original file, error code and commit |
 | D3 | Low | Cloud timestamps follow the PostgreSQL server time zone | 3 `test_history.py` tests fail on a non-UTC server | Jawed | Fixed on `fix/scrum-40-cloud-utc` (local, needs review) |
-| D4 | **High** (privacy) | Salary amounts are not detected, so they appear in clear in masked context and stay in redacted PDFs | `test_a07_*` | Nour | Open: fix on Nour's branch, not on GitHub yet |
+| D4 | **High** (privacy) | Salary amounts were not detected, so they appeared in clear in masked context and stayed in redacted PDFs | `test_a07_*` | Nour | **Fixed** by PR #26 (`b0cbfb1`), verified by A06/A07 |
 | D5 | **High** | Secret rule missed 19 of 25 secret documents (prefixed keys, sentences, tokens, codes) and counted `JWT_SIGNING_SECRET` as a label | `ml-evaluation-s5.md` §5 | Khalil | Fixed on `fix/scrum-40-secret-detection` (local): 23 of 25 |
 | D6 | Low | Hung cloud: policy refresh and sync each wait the full timeout (6 s) | `performance-s5.md` | Jawed / Nour | Open |
 | D7 | Low | Hung cloud DB: store and audit each wait 5 s (10 s) | `performance-s5.md` | Nour | Open |
@@ -68,11 +69,11 @@ after fix D3.
 |---|---|
 | Full pytest, Ruff, CI on the candidate | Local pass on `integration/s5-local`; CI pending (nothing pushed) |
 | Reproducible evidence and traceability | This file, `performance-s5.md`, `ml-evaluation-s5.md`, `docs/evidence/s5/` |
-| No unresolved critical/high defects | **No**: D4 and D8 open; D1 and D5 fixed but not yet reviewed or merged |
+| No unresolved critical/high defects | **No**: D8 open; D1 and D5 fixed but not yet reviewed or merged |
 | Limitations documented | Yes, in all three documents |
 
-**Decision:** SCRUM-38 stays open until D1, D3 and D5 are reviewed and merged, D4 is merged, and the team decides
-on D8. Re-run this matrix on the final merged commit.
+**Decision:** SCRUM-38 stays open until D1, D3 and D5 are reviewed and merged and the team decides on D8.
+Re-run this matrix on the final merged commit.
 
 ## 6. Limitations
 
