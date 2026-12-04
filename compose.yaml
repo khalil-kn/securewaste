@@ -15,7 +15,7 @@ services:
     environment:
       # The compose file supplies only the local dev password. Production deployments use
       # docker secrets or an external managed instance; see docs/deployment.md.
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-securewaste-dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password required}
       POSTGRES_DB: ${POSTGRES_DB:-securewaste_cloud}
       POSTGRES_USER: ${POSTGRES_USER:-securewaste}
     volumes:
@@ -36,7 +36,7 @@ services:
       context: .
       target: cloud-api
     environment:
-      CLOUD_DATABASE_URL: postgresql://${POSTGRES_USER:-securewaste}:${POSTGRES_PASSWORD:-securewaste-dev}@db:5432/${POSTGRES_DB:-securewaste_cloud}
+      CLOUD_DATABASE_URL: postgresql://${POSTGRES_USER:-securewaste}:${POSTGRES_PASSWORD:?Database password required}@db:5432/${POSTGRES_DB:-securewaste_cloud}
       CLOUD_AUTH_MODE: database
       CLOUD_API_HOST: 0.0.0.0
       CLOUD_API_PORT: "5001"
@@ -45,7 +45,6 @@ services:
       CLOUD_API_MAX_TOKEN_TTL_SECONDS: ${CLOUD_API_MAX_TOKEN_TTL_SECONDS:-2592000}
       # Plaintext scanner token used by the demo/local client. Written to the git-ignored
       # instance/ directory by scripts/setup.sh; never committed (see docs/deployment.md).
-      CLOUD_API_TOKEN: ${CLOUD_API_TOKEN:-CHANGE_ME_RUN_SETUP_SH}
     depends_on:
       db:
         condition: service_healthy
@@ -64,21 +63,28 @@ services:
       context: .
       target: local-scanner
     environment:
-      SECUREWASTE_SECRET_KEY: ${SECUREWASTE_SECRET_KEY:-CHANGE_ME_RUN_SETUP_SH}
-      SECUREWASTE_HMAC_KEY: ${SECUREWASTE_HMAC_KEY:-CHANGE_ME_RUN_SETUP_SH}
-      SYNC_ENABLED: ${SYNC_ENABLED:-true}
-      CLOUD_API_URL: ${CLOUD_API_URL:-http://cloud:5001}
+      SECUREWASTE_SECRET_KEY: ${SECUREWASTE_SECRET_KEY:?Secret key required}
+      SECUREWASTE_HMAC_KEY: ${SECUREWASTE_HMAC_KEY:?HMAC key required}
+      SYNC_ENABLED: "true"
+      CLOUD_API_URL: https://proxy:8443
       SYNC_TIMEOUT_SECONDS: ${SYNC_TIMEOUT_SECONDS:-3}
-      SECUREWASTE_STORAGE_DIR: /data/storage
+      STORAGE_DIR: /data/storage
       DATABASE_PATH: /data/securewaste.db
+      SSL_CERT_FILE: /tls/root.crt
     # The bearer token lives in a git-ignored file because it must never be baked into an
     # image layer. `required: false` keeps the stack startable before a token has been
     # issued -- scripts/setup.sh then fails the sync loudly instead of silently.
     env_file:
-      path: ./instance/scanner-token.txt
-      required: false
+      - path: ./instance/deployment-scanner.env
+        required: false
     volumes:
       - scanner-data:/data
+      - type: bind
+        source: ./instance/deployment-root.crt
+        target: /tls/root.crt
+        read_only: true
+        bind:
+          create_host_path: false
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3).read()\""]
       interval: 15s
@@ -98,8 +104,6 @@ services:
       - caddy-data:/data
     depends_on:
       cloud:
-        condition: service_started
-      scanner:
         condition: service_started
     networks: [private]
     restart: unless-stopped

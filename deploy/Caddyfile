@@ -14,7 +14,7 @@
 
 # Cloud metadata API — the only service that needs TLS for the client contract
 # (securewaste/web/cloud_client.py refuses plain HTTP unless the host is localhost).
-https://localhost:8443 {
+https://localhost:8443, https://proxy:8443 {
 	tls internal
 	encode gzip
 	reverse_proxy cloud:5001
