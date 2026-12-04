@@ -1,6 +1,6 @@
 {% extends "dash_layout.html" %}
 {% set current = 'security' %}
-{% from "insights_parts.html" import notices %}
+{% from "insights_parts.html" import notices, cat %}
 {% block title %}Security administration{% endblock %}
 {% block content %}
 <header class="sw-pagehead">
@@ -44,7 +44,7 @@
       <label class="si-check">
         {% if c in optional %}<input type="checkbox" name="cat_{{ c }}"{% if c in policy.categories %} checked{% endif %}>
         {% else %}<input type="checkbox" checked disabled>{% endif %}
-        {{ c|replace('_', ' ')|capitalize }}{% if c not in optional %} <span class="sw-muted">always on</span>{% endif %}
+        {{ cat(c) }}{% if c not in optional %} <span class="sw-muted">always on</span>{% endif %}
       </label>
       {% endfor %}
     </fieldset>
@@ -55,13 +55,13 @@
     <fieldset class="si-fieldset">
       <legend>Recommendations shown with findings</legend>
       {% for c in categories %}
-      <label for="rec_{{ c }}">{{ c|replace('_', ' ')|capitalize }}</label>
+      <label for="rec_{{ c }}">{{ cat(c) }}</label>
       <input class="si-input" id="rec_{{ c }}" name="rec_{{ c }}" maxlength="300" value="{{ recs[c] }}">
       {% endfor %}
     </fieldset>
     </div>
     </div>
-    <div class="sw-form-actions"><button class="sw-btn sw-btn-primary" type="submit">Publish new version</button></div>
+    <div class="sw-form-actions si-publish"><button class="sw-btn sw-btn-primary" type="submit">Publish new version</button></div>
   </form>
   {% endif %}
 </section>
