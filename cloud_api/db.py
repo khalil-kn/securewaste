@@ -27,7 +27,12 @@ class DuplicateEventError(Exception):
 
 def connect(database_url: str) -> psycopg.Connection[dict[str, Any]]:
     """Open a connection that returns rows as dicts."""
-    return psycopg.Connection[dict[str, Any]].connect(database_url, row_factory=dict_row, connect_timeout=5)
+    connection = psycopg.Connection[dict[str, Any]].connect(database_url, row_factory=dict_row, connect_timeout=5)
+    # Timestamps are returned in UTC whatever the server time zone is (SCRUM-40, D3). A SET, not the `options`
+    # connection parameter, so a caller's own options (e.g. search_path) are kept.
+    connection.execute("SET TIME ZONE 'UTC'")
+    connection.commit()
+    return connection
 
 
 @contextmanager
