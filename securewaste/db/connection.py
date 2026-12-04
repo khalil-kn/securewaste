@@ -12,13 +12,25 @@ from importlib import resources
 import click
 from flask import Flask, current_app, g
 
+# Database files whose schema this process has already ensured (SCRUM-40, defect D1).
+# shortcut: a file deleted while the app runs is not re-created until restart; fine for a local single-user MVP.
+_ensured: set[str] = set()
+
 
 def get_db() -> sqlite3.Connection:
     if "db" not in g:
-        g.db = sqlite3.connect(current_app.config["DATABASE_PATH"])
+        path = current_app.config["DATABASE_PATH"]
+        g.db = sqlite3.connect(path)
         g.db.row_factory = sqlite3.Row  # rows behave like dicts: row["id"]
         g.db.execute("PRAGMA foreign_keys = ON")
+        if str(path) not in _ensured:  # a fresh install works without `flask init-db`
+            g.db.executescript(_schema())
+            _ensured.add(str(path))
     return g.db
+
+
+def _schema() -> str:
+    return resources.files("securewaste.db").joinpath("schema.sql").read_text(encoding="utf-8")
 
 
 def close_db(_exc: BaseException | None = None) -> None:
@@ -29,8 +41,7 @@ def close_db(_exc: BaseException | None = None) -> None:
 
 def init_db() -> None:
     """Create all tables. Safe to run twice (CREATE TABLE IF NOT EXISTS)."""
-    schema = resources.files("securewaste.db").joinpath("schema.sql").read_text(encoding="utf-8")
-    get_db().executescript(schema)
+    get_db().executescript(_schema())
 
 
 @click.command("init-db")

@@ -15,7 +15,9 @@ from securewaste.core.detection.rules.base import DetectionRule
 from securewaste.core.extraction import PageText
 
 _WORDS = r"(?:STRICTLY CONFIDENTIAL|HIGHLY CONFIDENTIAL|CONFIDENTIAL|RESTRICTED|INTERNAL USE ONLY|SECRET)"
-_UPPER_RE = re.compile(rf"(?<![A-Za-z]){_WORDS}(?![A-Za-z])")  # case-sensitive: markings are upper-case
+_UPPER_RE = re.compile(
+    rf"(?<![A-Za-z0-9_]){_WORDS}(?![A-Za-z0-9_])"
+)  # not inside identifiers like JWT_SECRET  # case-sensitive: markings are upper-case
 _HEADER_RE = re.compile(
     r"(?i)(?:classification|sensitivity|confidentiality)\s{0,3}[:\-]\s{0,3}"
     r"((?:strictly |highly )?confidential|restricted|internal(?: use)?(?: only)?|secret)(?![a-z])"

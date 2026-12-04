@@ -50,6 +50,12 @@ def _sign_out() -> None:
     _SESSIONS.pop(session.pop("sw_sid", ""), None)
 
 
+@bp.app_context_processor
+def _inject_nav_access():
+    """Every page's rail shows the signed-in role and Sign out, local pages included."""
+    return {"nav_access": _current()}
+
+
 def needs_access(scope: str | None = None, role: str | None = None):
     """Redirect to sign-in when there is no session; render 403 when the scope or role does not match.
 

@@ -43,7 +43,7 @@ code { font-family: var(--sw-font-mono); font-size: 12.5px; }
 .sw-stack { display: flex; flex-direction: column; gap: var(--sw-space-6); }
 
 /* Shell: a 56 px icon rail and the page. At 640 px and below the rail becomes a top bar. */
-.sw-shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.sw-shell { display: flex; flex-wrap: wrap; align-content: flex-start; min-height: 100vh; }
 .sw-rail {
   flex: 0 0 56px;
   display: flex;
@@ -52,6 +52,10 @@ code { font-family: var(--sw-font-mono); font-size: 12.5px; }
   gap: 2px;
   padding: 14px 0;
   border-right: 1px solid var(--sw-divider);
+}
+/* Desktop: keep the rail (theme toggle, Sign out) in view while the page scrolls. */
+@media (min-width: 641px) {
+  .sw-rail { position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; box-sizing: border-box; }
 }
 .sw-rail a {
   position: relative;
@@ -259,6 +263,7 @@ code { font-family: var(--sw-font-mono); font-size: 12.5px; }
   .sw-rail { flex: 1 1 100%; flex-direction: row; justify-content: space-around; padding: 0; border-right: 0; border-bottom: 1px solid var(--sw-divider); }
   .sw-rail a[aria-current="page"]::after { top: auto; bottom: -1px; left: 12px; right: 12px; width: auto; height: 1px; }
   .sw-rail .sw-brand { margin-bottom: 0; }
+  .sw-rail a, .sw-rail .sw-theme, .sw-rail .sw-rail-end form button { width: 44px; }
   .sw-main { padding: var(--sw-space-5) var(--sw-space-4) 40px; }
   .sw-drop { padding: var(--sw-space-5); }
   .sw-drop-art { display: none; }
