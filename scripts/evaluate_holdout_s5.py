@@ -115,7 +115,8 @@ def _section(rows: list[dict], model: str, mode: str) -> list[str]:
     lines += ["", "| Class | Precision | Recall | F1 | Support |", "|---|---|---|---|---|"]
     for label in LABELS:
         m = report[label]
-        lines.append(f"| {label} | {m['precision']:.2f} | {m['recall']:.2f} | {m['f1-score']:.2f} | {m['support']:.0f} |")
+        cells = f"{m['precision']:.2f} | {m['recall']:.2f} | {m['f1-score']:.2f} | {m['support']:.0f}"
+        lines.append(f"| {label} | {cells} |")
     m = report["macro avg"]
     lines.append(f"| **macro avg** | {m['precision']:.2f} | {m['recall']:.2f} | {m['f1-score']:.2f} | {n} |")
     heads = [SHORT[label] for label in [*LABELS, "ERROR"]]
@@ -152,7 +153,9 @@ def _risk_section(risks: list[dict]) -> list[str]:
     for label in LABELS:
         sel = [r for r in risks if r["expected"] == label]
         lines.append(f"| {label} | " + " | ".join(str(sum(r["level"] == lv for r in sel)) for lv in RISK_LEVELS) + " |")
-    missed = [r["id"] for r in risks if r["expected"] == "Highly Confidential" and r["level"] not in ("high", "critical")]
+    missed = [
+        r["id"] for r in risks if r["expected"] == "Highly Confidential" and r["level"] not in ("high", "critical")
+    ]
     lines += ["", f"Highly Confidential documents below *high* risk ({len(missed)}): " + (", ".join(missed) or "none")]
     return [*lines, ""]
 

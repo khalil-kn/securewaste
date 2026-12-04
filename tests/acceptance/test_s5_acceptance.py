@@ -161,9 +161,7 @@ def test_a06_redaction_end_to_end_on_a_real_multi_page_pdf(scan, app_factory):
     scan_id = re.search(r'name="scan_id"\s+value="([^"]+)"', page).group(1)
     finding_ids = re.findall(r'name="finding_ids"\s+value="([^"]+)"', page)
     assert len(finding_ids) >= 7
-    done = client.post(
-        f"/documents/{match.group(1)}/redactions", data={"scan_id": scan_id, "finding_ids": finding_ids}
-    )
+    done = client.post(f"/documents/{match.group(1)}/redactions", data={"scan_id": scan_id, "finding_ids": finding_ids})
     assert done.status_code == 303
     result = client.get(done.headers["Location"])
     download = re.search(r'href="(/redactions/[\w-]+/download)"', result.get_data(as_text=True)).group(1)

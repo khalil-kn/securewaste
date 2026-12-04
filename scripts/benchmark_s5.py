@@ -43,7 +43,6 @@ os.environ.setdefault("SECUREWASTE_HMAC_KEY", "bench-" + secrets.token_hex(16))
 from securewaste import create_app  # noqa: E402
 from securewaste.db.connection import init_db  # noqa: E402
 
-
 # --- inputs ------------------------------------------------------------------------------------
 
 
@@ -224,7 +223,11 @@ def concurrency(tmp: Path) -> dict:
 
 
 def environment() -> dict:
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(  # noqa: S603
+        ["git", "rev-parse", "--short", "HEAD"],  # noqa: S607 - developer tool, fixed arguments
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
     return {
         "commit": commit,
         "os": platform.platform(),
