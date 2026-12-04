@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-RULESET_VERSION = "2026.11.0"
+RULESET_VERSION = "2026.12.2"
 
 
 class Category(StrEnum):
