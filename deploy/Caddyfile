@@ -1,0 +1,30 @@
+# Caddy reverse proxy for the local SecureWaste deployment.
+#
+# Caddy provisions a certificate from its own local CA and stores the root in the
+# caddy-data volume (docs/deployment.md explains how to trust it once on the operator
+# workstation). Both sites are plain HTTP for now, so TLS is terminated by wrapping
+# them in a `tls internal` site definition below.
+
+{
+	# Local PKI: certificates are signed by the on-disk root CA and never leave the host.
+	local_certs
+	# Keep the admin API off: the demo has no operator UI to protect locally.
+	admin off
+}
+
+# Cloud metadata API — the only service that needs TLS for the client contract
+# (securewaste/web/cloud_client.py refuses plain HTTP unless the host is localhost).
+https://localhost:8443, https://proxy:8443 {
+	tls internal
+	encode gzip
+	reverse_proxy cloud:5001
+}
+
+# Local scanner dashboard. Also served over TLS so the whole demo runs on one origin
+# when a browser is pointed at the proxy. Not required: the scanner binds 127.0.0.1
+# and is single-user by design.
+https://scanner.localhost:8443 {
+	tls internal
+	encode gzip
+	reverse_proxy scanner:8000
+}
