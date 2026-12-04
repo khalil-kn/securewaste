@@ -135,6 +135,7 @@
 
 .skip { position: absolute; left: var(--sw-space-4); top: -64px; z-index: 10; background: var(--sw-text); color: var(--sw-on-light); padding: var(--sw-space-3) var(--sw-space-4); border-radius: var(--sw-radius); font-weight: 600; }
 .skip:focus { top: var(--sw-space-4); }
+.si-note { margin: var(--sw-space-4); font-size: 0.875rem; }
 
 /* ---- Refinements: numbers, links, nested boxes, form rhythm ---- */
 .si-table th.n, .si-table td.n { text-align: right; font-variant-numeric: tabular-nums; }

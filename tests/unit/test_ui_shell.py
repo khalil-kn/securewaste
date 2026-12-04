@@ -40,7 +40,7 @@ def test_results_page_has_no_inline_styles(client):
 def test_rail_marks_current_page(client):
     home = client.get("/").get_data(as_text=True)
     upload = client.get("/upload").get_data(as_text=True)
-    assert len(re.findall('aria-current="page"', home)) == 1 and 'aria-label="Overview"' in home
+    assert len(re.findall('aria-current="page"', home)) == 1 and 'aria-label="Local overview"' in home
     assert re.search(r'aria-label="Upload and scan"[^>]*aria-current="page"', upload)
 
 

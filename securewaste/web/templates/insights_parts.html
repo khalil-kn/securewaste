@@ -45,8 +45,9 @@
     </tbody>
   </table>
 </div>
+<p class="sw-muted si-note">The cloud keeps only three counts (emails, phones, keywords) and three risk levels: local Critical is stored as High and Informational as Low. Scans sent before risk was shared show "Not rated".</p>
 {% else %}
-<p class="si-empty" role="status">No scans match these filters.</p>
+<p class="si-empty" role="status">No scans found. If a date range or filter is set, use Reset.</p>
 {% endif %}
 {% endmacro %}
 

@@ -13,7 +13,7 @@
     <h1 id="sr-title">Scan results</h1>
     <p class="sw-lead">Sensitive values are masked. Review findings before sharing this document.</p>
   </div>
-  <a class="sw-btn" href="{{ url_for('documents.upload_page') }}">Scan another PDF</a>
+  <a class="sw-btn" href="{{ url_for('documents.upload_page') }}">Scan another document</a>
 </header>
 
 <div class="sw-grid">
@@ -25,6 +25,7 @@
         <div><dt>Email occurrences</dt><dd class="sw-num">{{ counts.email }}</dd></div>
         <div><dt>Phone occurrences</dt><dd class="sw-num">{{ counts.phone }}</dd></div>
         <div><dt>Keyword occurrences</dt><dd class="sw-num">{{ counts.keyword }}</dd></div>
+        <div><dt>Other occurrences</dt><dd class="sw-num">{{ counts.total - counts.email - counts.phone - counts.keyword }}</dd></div>
       </dl>
     </section>
 

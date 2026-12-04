@@ -1,14 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Upload and scan
-<section class="sw-card">
-    <a class="sw-btn"
-       href="{{ url_for('redaction.retained_documents') }}">
-        Manage retained documents
-    </a>
-</section>
-
-{% endblock %}
+{% block title %}Upload and scan{% endblock %}
 
 {% block content %}
 <header class="sw-pagehead">
@@ -76,6 +68,10 @@
         </div>
       </div>
     </form>
+
+    <div class="sw-actions">
+      <a class="sw-btn" href="{{ url_for('redaction.retained_documents') }}">Manage retained documents</a>
+    </div>
   </div>
 
   <aside class="sw-col-4 sw-stack">
