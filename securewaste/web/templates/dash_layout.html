@@ -11,32 +11,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
 </head>
 <body>
-  {% from "_rail.html" import item, ICON, theme_toggle %}
+  <a class="skip" href="#main">Skip to main content</a>
+  {% from "_nav.html" import rail with context %}
   <div class="sw-shell">
-    {% if access %}
-    <nav class="sw-rail" aria-label="Dashboard sections">
-      <a class="sw-brand" href="{{ url_for('insights.overview' if access.scope == 'org' else 'insights.history') }}" aria-label="SecureWaste" title="SecureWaste">
-        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M3 1.75h12.5L21.25 7.5v18.75H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="7" y="12" width="10" height="4" fill="currentColor"/><path d="M7 20h7" stroke="currentColor" stroke-width="1.5" opacity=".55"/></svg>
-      </a>
-      {% if access.scope == 'org' %}
-      {{ item(url_for('insights.overview'), 'Overview', ICON.overview, current == 'overview') }}
-      {% else %}
-      {{ item(url_for('insights.history'), 'My history', ICON.list, current == 'history') }}
-      {% endif %}
-      {% if access.role == 'admin' %}{{ item(url_for('security_admin.index'), 'Security', ICON.shield, current == 'security') }}{% endif %}
-      {% if access.role == 'security_officer' %}{{ item(url_for('insights.audit'), 'Audit log', ICON.list, current == 'audit') }}{% endif %}
-      {{ item(url_for('documents.upload_page'), 'Upload and scan', ICON.upload) }}
-      <div class="sw-rail-end">
-      {{ theme_toggle() }}
-      <form method="post" action="{{ url_for('insights.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" aria-label="Sign out" title="Sign out">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICON.out|safe }}</svg>
-        </button>
-      </form>
-      </div>
-    </nav>
-    {% endif %}
+    {{ rail() }}
     <main class="sw-main" id="main">
       {% if access %}<p class="sw-crumb">SecureWaste / {{ {'admin': 'Admin', 'security_officer': 'Security Officer', 'employee': 'Employee'}.get(access.role, 'Organisation') }}</p>{% endif %}
       {% block content %}{% endblock %}

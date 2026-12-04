@@ -120,6 +120,7 @@
   .si-fact { border-bottom: 1px solid var(--sw-divider); }
   .sl-page { grid-template-columns: minmax(0, 1fr); gap: var(--sw-space-8); align-content: start; }
   .sl-card { order: -1; }
+  .sl-page { padding-top: calc(var(--sw-space-3) + 40px + var(--sw-space-4)); }
 }
 @media (max-width: 640px) {
   .placs, .note { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -135,6 +136,7 @@
 
 .skip { position: absolute; left: var(--sw-space-4); top: -64px; z-index: 10; background: var(--sw-text); color: var(--sw-on-light); padding: var(--sw-space-3) var(--sw-space-4); border-radius: var(--sw-radius); font-weight: 600; }
 .skip:focus { top: var(--sw-space-4); }
+.si-note { margin: var(--sw-space-4); font-size: 0.875rem; }
 
 /* ---- Refinements: numbers, links, nested boxes, form rhythm ---- */
 .si-table th.n, .si-table td.n { text-align: right; font-variant-numeric: tabular-nums; }
