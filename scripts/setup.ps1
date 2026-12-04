@@ -51,14 +51,16 @@ Invoke-Compose up -d --wait db
 
 Write-Host "Applying database schema..."
 Get-Content cloud_api/schema.sql -Raw |
-    Invoke-Compose exec -T db psql -U securewaste -d securewaste_cloud -v ON_ERROR_STOP=1
+    & docker compose --env-file $EnvFile -p $Project exec -T db psql -U securewaste -d securewaste_cloud -v ON_ERROR_STOP=1 -f -
+    if ($LASTEXITCODE -ne 0) { throw "SQL initialization failed." }
 
 Get-ChildItem cloud_api/migrations/*.sql |
     Sort-Object Name |
     ForEach-Object {
         Write-Host "Applying $($_.Name)"
         Get-Content $_.FullName -Raw |
-            Invoke-Compose exec -T db psql -U securewaste -d securewaste_cloud -v ON_ERROR_STOP=1
+            & docker compose --env-file $EnvFile -p $Project exec -T db psql -U securewaste -d securewaste_cloud -v ON_ERROR_STOP=1 -f -
+    if ($LASTEXITCODE -ne 0) { throw "SQL initialization failed." }
     }
 
 Write-Host "Starting cloud API..."
@@ -104,7 +106,7 @@ $certificateReady = $false
 for ($i = 0; $i -lt 30; $i++) {
     & docker compose --env-file $EnvFile -p $Project cp `
         proxy:/data/caddy/pki/authorities/local/root.crt `
-        instance/deployment-root.crt 2>$null
+        instance/deployment-root.crt
 
     if ($LASTEXITCODE -eq 0) {
         $certificateReady = $true
