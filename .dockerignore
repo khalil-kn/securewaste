@@ -1,0 +1,27 @@
+# Keep everything out of the build context except what the images copy.
+# .gitignore covers .venv / instance/ already; repeat it so the daemon's ignore rules
+# and this file never diverge into "image contains a database".
+.venv*/
+.git/
+.venv*/
+instance/
+*.db
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+docs/
+tests/
+scripts/
+*.md
+!requirements.txt
+.dockerignore
+Dockerfile

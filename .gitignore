@@ -46,7 +46,7 @@ Thumbs.db
 desktop.ini
 
 # Local Python development
-.venv-ci/
+.venv*/
 *.pyc
 
 # Local ML experiments and training datasets
