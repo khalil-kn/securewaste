@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from urllib import error, request
 from urllib.parse import urlencode
 
@@ -15,28 +16,53 @@ log = logging.getLogger(__name__)
 
 
 class CloudError(Exception):
-    """kind: not_configured | unauthorized | forbidden | not_found | invalid | unavailable."""
+    """kind: not_configured | unauthorized | forbidden | not_found | conflict | invalid | unavailable.
 
-    def __init__(self, kind: str):
+    `code` is the API's short error code (for example "administrator_lockout") when it has the expected
+    shape. Nothing else from an error body is ever kept, so it cannot carry data into a page or a log.
+    """
+
+    def __init__(self, kind: str, code: str | None = None):
         super().__init__(kind)
         self.kind = kind
+        self.code = code
+
+
+_CODE = re.compile(r"[a-z][a-z_]{0,63}")
+_KINDS = {400: "invalid", 401: "unauthorized", 403: "forbidden", 404: "not_found", 409: "conflict", 415: "invalid"}
+
+
+def _error_code(exc: error.HTTPError) -> str | None:
+    try:
+        value = json.loads(exc.read(4096)).get("error")
+    except (ValueError, AttributeError, OSError):
+        return None
+    return value if isinstance(value, str) and _CODE.fullmatch(value) else None
 
 
 def get_json(config, token: str, path: str, params: dict | None = None) -> dict:
+    return request_json(config, token, "GET", path, params)
+
+
+def request_json(config, token: str, method: str, path: str, params: dict | None = None, body: dict | None = None):
+    """Call the cloud API as the signed-in user. Bodies are JSON; the token only travels in the header."""
     base = config["CLOUD_API_URL"]
     if not base:
         raise CloudError("not_configured")
     query = urlencode({k: v for k, v in (params or {}).items() if v not in (None, "")})
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
     req = request.Request(  # noqa: S310 - URL comes from operator config, not from the user
-        f"{base}{path}{'?' + query if query else ''}",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        f"{base}{path}{'?' + query if query else ''}", data=data, method=method, headers=headers
     )
     try:
         with request.urlopen(req, timeout=config["SYNC_TIMEOUT_SECONDS"]) as resp:  # noqa: S310
             return json.loads(resp.read())
     except error.HTTPError as exc:
-        kinds = {400: "invalid", 401: "unauthorized", 403: "forbidden", 404: "not_found"}
-        raise CloudError(kinds.get(exc.code, "unavailable")) from None
+        raise CloudError(_KINDS.get(exc.code, "unavailable"), _error_code(exc)) from None
     except (error.URLError, TimeoutError, OSError, ValueError):
         # ValueError covers a non-JSON body: treat as unavailable, never echo it.
         log.warning("cloud API unavailable for %s", path)

@@ -23,6 +23,7 @@
       {% else %}
       {{ item(url_for('insights.history'), 'My history', ICON.list, current == 'history') }}
       {% endif %}
+      {% if access.role == 'admin' %}{{ item(url_for('security_admin.index'), 'Security', ICON.shield, current == 'security') }}{% endif %}
       {% if access.role == 'security_officer' %}{{ item(url_for('insights.audit'), 'Audit log', ICON.list, current == 'audit') }}{% endif %}
       {{ item(url_for('documents.upload_page'), 'Upload and scan', ICON.upload) }}
       <div class="sw-rail-end">

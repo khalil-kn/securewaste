@@ -16,6 +16,7 @@ from securewaste.web import (
     routes_documents,
     routes_insights,
     routes_redaction,
+    routes_security,
     security,
 )
 
@@ -41,4 +42,5 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.register_blueprint(routes_api.bp)
     app.register_blueprint(routes_detect.bp)
     app.register_blueprint(routes_insights.bp)
+    app.register_blueprint(routes_security.bp)
     return app

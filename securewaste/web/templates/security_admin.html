@@ -1,0 +1,68 @@
+{% extends "dash_layout.html" %}
+{% set current = 'security' %}
+{% from "insights_parts.html" import notices %}
+{% block title %}Security administration{% endblock %}
+{% block content %}
+<header class="sw-pagehead">
+  <h1>Security administration</h1>
+  <p class="sw-lead">Employees, credentials and the detection policy. Every change is checked and recorded by the cloud API.</p>
+</header>
+{{ notices(message, ok) }}
+
+<section class="sw-card sw-stack" aria-labelledby="emp-h">
+  <h2 class="sw-card-title" id="emp-h">Employees</h2>
+  <div class="sec-row">
+  <form class="si-filter" method="post" action="{{ url_for('security_admin.create_employee') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>New employee role
+      <select name="role" required>{% for r in roles %}<option value="{{ r }}">{{ r|replace('_', ' ') }}</option>{% endfor %}</select>
+    </label>
+    <button class="sw-btn sw-btn-primary" type="submit">Create employee</button>
+  </form>
+  <form class="si-filter" method="get" action="{{ url_for('security_admin.lookup') }}">
+    <label>Find an employee by id
+      <input name="employee_id" required autocomplete="off" spellcheck="false" maxlength="36" placeholder="00000000-0000-0000-0000-000000000000">
+    </label>
+    <button class="sw-btn" type="submit">Open</button>
+  </form>
+  </div>
+</section>
+
+<section class="sw-card sw-stack" aria-labelledby="pol-h">
+  <h2 class="sw-card-title" id="pol-h">Detection policy{% if version is not none %} · version {{ version }}{% endif %}</h2>
+  {% if version is none %}
+  <p class="sw-secondary">The current policy could not be loaded, so it cannot be edited right now.</p>
+  {% else %}
+  <form class="sw-form" method="post" action="{{ url_for('security_admin.publish_policy') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="expected_version" value="{{ version }}">
+    <div class="pol-grid">
+    <div class="pol-col">
+    <fieldset class="si-fieldset">
+      <legend>Categories</legend>
+      {% for c in categories %}
+      <label class="si-check">
+        {% if c in optional %}<input type="checkbox" name="cat_{{ c }}"{% if c in policy.categories %} checked{% endif %}>
+        {% else %}<input type="checkbox" checked disabled>{% endif %}
+        {{ c|replace('_', ' ')|capitalize }}{% if c not in optional %} <span class="sw-muted">always on</span>{% endif %}
+      </label>
+      {% endfor %}
+    </fieldset>
+    <label for="keywords">Sensitive keywords <span class="sw-muted">(one per line, up to 50)</span></label>
+    <textarea class="si-input si-textarea" id="keywords" name="keywords" rows="5" maxlength="4000" spellcheck="false">{{ policy.keywords|join('\n') }}</textarea>
+    </div>
+    <div class="pol-col">
+    <fieldset class="si-fieldset">
+      <legend>Recommendations shown with findings</legend>
+      {% for c in categories %}
+      <label for="rec_{{ c }}">{{ c|replace('_', ' ')|capitalize }}</label>
+      <input class="si-input" id="rec_{{ c }}" name="rec_{{ c }}" maxlength="300" value="{{ recs[c] }}">
+      {% endfor %}
+    </fieldset>
+    </div>
+    </div>
+    <div class="sw-form-actions"><button class="sw-btn sw-btn-primary" type="submit">Publish new version</button></div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
