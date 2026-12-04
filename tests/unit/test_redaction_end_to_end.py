@@ -244,7 +244,14 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
         app.config["HMAC_KEY"],
     )
 
-    assert len(findings) == 2
+    assert len(findings) == 4
+
+    assert {(f.page_number, f.rule_id) for f in findings} == {
+        (1, "keyword.custom"),
+        (2, "keyword.custom"),
+        (1, "keyword.salary_amount"),
+        (2, "keyword.salary_amount"),
+    }
 
     with app.app_context():
         document_id, scan_id = retain_pdf_for_redaction(
@@ -260,7 +267,7 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
             ),
         )
 
-    selected = next(f for f in findings if f.page_number == 1)
+    selected = next(f for f in findings if f.page_number == 1 and f.rule_id == "keyword.custom")
 
     client = app.test_client()
 
@@ -284,6 +291,9 @@ def test_same_keyword_on_two_pages(app_factory, tmp_path):
     ) as pdf:
         assert "salary" not in pdf[0].get_text().lower()
         assert "salary" in pdf[1].get_text().lower()
+
+        assert "5000 EUR" in pdf[0].get_text()
+        assert "5000 EUR" in pdf[1].get_text()
 
     with pymupdf.open(source) as original:
         assert "salary" in original[0].get_text().lower()
