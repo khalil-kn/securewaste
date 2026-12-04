@@ -34,7 +34,7 @@ _PATTERNS: tuple[tuple[re.Pattern[str], float, int], ...] = (
     (
         re.compile(
             r"(?i)(?<![\w.-])[\w.-]{0,40}?(?:pass(?:word|wd|phrase)?|pwd|secret|token|api[_.-]?key|apikey|"
-            r"private[_.-]?key|(?<=[a-z])key|\bkey)[\w.-]{0,20}\s{0,3}[:=]\s{0,3}[\"']?([^\s\"',;]{8,128})"
+            r"private[_.-]?key|(?<=[a-z])key|\bkey)[\w.-]{0,20}\s{0,3}[:=]\s{0,3}[\"']?([^\s\"']{8,128})"
         ),
         0.8,
         1,
@@ -104,10 +104,15 @@ class SecretRule(DetectionRule):
         for pattern, confidence, group in _PATTERNS:
             for m in pattern.finditer(text):
                 value = m.group(group)
-                if group == 1 and confidence == 0.8 and not _looks_secret(value) and len(value) < 16:
-                    continue  # "token: see-the-docs" is not a secret; long values (generated tokens) are kept
+                if group == 1 and confidence == 0.8:
+                    key = m.group(0)[: m.start(group) - m.start()].lower()
+                    explicit_password = re.search(r"password|passwd|passphrase|pwd|pass\b|secret", key)
+                    if not explicit_password and not _looks_secret(value) and len(value) < 16:
+                        continue
                 add(*m.span(group), value, confidence)
         for m in _NEAR_WORDS.finditer(text):
+            if re.match(r"[ \t]{0,3}[:=]", text[m.end() :]):
+                continue
             for start, end, value in _tokens_after(text, m.end(), 60):
                 if _looks_secret(value):
                     add(start, end, value, 0.8)
@@ -116,4 +121,15 @@ class SecretRule(DetectionRule):
             for start, end, value in _tokens_after(text, m.end(), 40):
                 if _CODE_VALUE.fullmatch(value):
                     add(start, end, value, 0.8)
-        return sorted(found.values(), key=lambda c: c.char_start)
+        selected: list[Candidate] = []
+        for candidate in sorted(
+            found.values(),
+            key=lambda c: (-(c.char_end - c.char_start), -c.confidence, c.char_start),
+        ):
+            if any(
+                candidate.char_start < existing.char_end and candidate.char_end > existing.char_start
+                for existing in selected
+            ):
+                continue
+            selected.append(candidate)
+        return sorted(selected, key=lambda c: c.char_start)
