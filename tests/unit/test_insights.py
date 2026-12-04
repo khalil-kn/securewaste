@@ -5,7 +5,7 @@ import pytest
 from securewaste.web import routes_insights
 from securewaste.web.cloud_client import CloudError
 
-ORG, OWN = "swt_org", "swt_own"
+ORG, OWN, SO = "swt_org", "swt_own", "swt_so"  # ORG is an admin, SO a security officer
 
 
 def scan(i, label="Internal", risk=None):
@@ -23,6 +23,19 @@ LABELS = ["Public", "Internal", "Confidential", "Highly Confidential"]
 ROWS = [scan(i, LABELS[i % 4], [None, "Low", "High"][i % 3]) for i in range(45)]
 
 
+AUDIT = [
+    {
+        "audit_id": f"00000000-0000-4000-8000-{i:012d}",
+        "occurred_at": "2026-12-03T10:00:00+00:00",
+        "actor_id": None if i % 5 == 0 else "aaaaaaaa-0000-4000-8000-000000000001",
+        "action": "credential.issue",
+        "outcome": "success" if i % 2 else "failure",
+        "correlation_id": f"bbbbbbbb-0000-4000-8000-{i:012d}",
+    }
+    for i in range(25)
+]
+
+
 class FakeCloud:
     def __init__(self):
         self.calls = []
@@ -33,8 +46,14 @@ class FakeCloud:
         self.calls.append((token, path, dict(params)))
         if self.fail:
             raise CloudError(self.fail)
-        if token not in (ORG, OWN):
+        if token not in (ORG, OWN, SO):
             raise CloudError("unauthorized")
+        if path == "/api/v1/audit/events":
+            if token != SO:
+                raise CloudError("forbidden")
+            off, lim = int(params.get("offset", 0)), int(params.get("limit", 50))
+            page = AUDIT[off : off + lim]
+            return {"items": page, "pagination": {"total": len(AUDIT), "has_more": off + len(page) < len(AUDIT)}}
         if path == "/api/v1/stats":
             if token == OWN:
                 raise CloudError("forbidden")
@@ -183,3 +202,37 @@ def test_logout_requires_post_and_clears_session(client):
 def test_csrf_enforced_on_sign_in(app_factory, cloud):
     c = app_factory().test_client()  # CSRF on
     assert c.post("/signin", data={"token": ORG}).status_code == 400
+
+
+def test_security_officer_sees_read_only_audit_log(client):
+    sign_in(client, SO)
+    nav = client.get("/admin").get_data(as_text=True)
+    assert 'href="/audit"' in nav
+    html = client.get("/audit").get_data(as_text=True)
+    assert "25 events" in html and "credential.issue" in html and "Page 1 of 2" in html
+    assert "system" in html  # events without an actor
+    assert "aaaaaaaa-0000" not in html  # actor ids are shortened
+    assert client.post("/audit").status_code == 405  # read-only
+
+
+def test_admin_and_employee_cannot_open_audit_and_do_not_see_the_link(client, cloud):
+    sign_in(client, ORG)
+    assert 'href="/audit"' not in client.get("/admin").get_data(as_text=True)
+    cloud.calls.clear()
+    assert client.get("/audit").status_code == 403
+    assert cloud.calls == []
+    sign_in(client, OWN)
+    assert client.get("/audit").status_code == 403
+
+
+def test_unclear_audit_probe_fails_closed(client, cloud, monkeypatch):
+    real = cloud
+
+    def flaky(config, token, path, params=None):
+        if path == "/api/v1/audit/events":
+            raise CloudError("unavailable")
+        return real(config, token, path, params)
+
+    monkeypatch.setattr(routes_insights, "get_json", flaky)
+    sign_in(client, SO)
+    assert client.get("/audit").status_code == 403

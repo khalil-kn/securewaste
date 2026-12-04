@@ -35,6 +35,7 @@ STATE_TEXT = {
 class Access:
     token: str
     scope: str  # "org" (statistics permitted) or "own" (own history only)
+    role: str = "employee"  # "security_officer" / "admin" once the API confirmed it, "org" if unclear, else "employee"
 
 
 # Server-side store: token never reaches the browser. Process-local by design for the local MVP.
@@ -49,8 +50,8 @@ def _sign_out() -> None:
     _SESSIONS.pop(session.pop("sw_sid", ""), None)
 
 
-def needs_access(scope: str | None = None):
-    """Redirect to sign-in when there is no session; render 403 when the scope does not match.
+def needs_access(scope: str | None = None, role: str | None = None):
+    """Redirect to sign-in when there is no session; render 403 when the scope or role does not match.
 
     The check only saves a round trip: the API re-authorises every call it receives.
     """
@@ -61,7 +62,7 @@ def needs_access(scope: str | None = None):
             access = _current()
             if access is None:
                 return redirect(url_for("insights.login"))
-            if scope and access.scope != scope:
+            if (scope and access.scope != scope) or (role and access.role != role):
                 return _state("forbidden", 403, access)
             return view(access, *args, **kwargs)
 
@@ -119,7 +120,19 @@ def _probe(token: str) -> Access | str:
         if exc.kind == "unauthorized":
             return "That token was not accepted. It may be wrong or expired."
         return STATE_TEXT.get(exc.kind, STATE_TEXT["unavailable"])[1]
-    return Access(token, "org")
+    return Access(token, "org", _org_role(token))
+
+
+def _org_role(token: str) -> str:
+    """Only the Security Officer may read the audit log (403 for admin), so that call tells them apart.
+
+    Anything unclear stays "org": no extra view is offered (fail closed).
+    """
+    try:
+        get_json(current_app.config, token, "/api/v1/audit/events", {"limit": 1})
+        return "security_officer"
+    except CloudError as exc:
+        return "admin" if exc.kind == "forbidden" else "org"
 
 
 @bp.post("/signout")
@@ -247,3 +260,21 @@ def scan_detail(access: Access, event_id: str):
     if err:
         return err
     return render_template("scan_detail.html", access=access, scan=scan)
+
+
+@bp.get("/audit")
+@needs_access("org", "security_officer")
+def audit(access: Access):
+    """Read-only audit log for the Security Officer: who did what, when, and the outcome. No secrets."""
+    page = _page()
+    data, err = _call(access, "/api/v1/audit/events", {"limit": PAGE_SIZE, "offset": (page - 1) * PAGE_SIZE})
+    if err:
+        return err
+    return render_template(
+        "audit.html",
+        access=access,
+        items=data["items"],
+        total=data["pagination"]["total"],
+        pager_=_pager(data["pagination"]["total"], page),
+        query=_query,
+    )

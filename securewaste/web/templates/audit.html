@@ -1,0 +1,35 @@
+{% extends "dash_layout.html" %}
+{% set current = 'audit' %}
+{% from "insights_parts.html" import pager %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<header class="sw-pagehead">
+  <h1>Security audit log</h1>
+  <p class="sw-lead">Read-only. Each entry shows who did what, when, and the outcome. No credentials or document data are recorded.</p>
+</header>
+<section class="sw-card sw-stack" aria-labelledby="audit-h">
+  <h2 class="sw-card-title" id="audit-h">{{ total }} event{{ '' if total == 1 else 's' }}</h2>
+  {% if items %}
+  <div class="si-scroll" tabindex="0" role="region" aria-label="Audit events">
+    <table class="si-table">
+      <caption class="si-sr">Audit events, newest first</caption>
+      <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Action</th><th scope="col">Outcome</th><th scope="col">Actor</th><th scope="col">Correlation id</th></tr></thead>
+      <tbody>
+      {% for e in items %}
+        <tr>
+          <td class="sw-num" data-label="Time (UTC)">{{ e.occurred_at[:19]|replace('T', ' ') }}</td>
+          <td data-label="Action">{{ e.action }}</td>
+          <td data-label="Outcome"><span class="si-risk {{ 'si-risk-low' if e.outcome == 'success' else 'si-risk-high' }}">{{ e.outcome }}</span></td>
+          <td data-label="Actor"><code>{{ e.actor_id[:8] if e.actor_id else 'system' }}</code></td>
+          <td data-label="Correlation id"><code>{{ e.correlation_id[:8] }}</code></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="si-empty" role="status">No audit events yet.</p>
+  {% endif %}
+  {{ pager(pager_, 'insights.audit', query) }}
+</section>
+{% endblock %}
