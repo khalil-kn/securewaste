@@ -12,7 +12,6 @@ from importlib import resources
 import click
 from flask import Flask, current_app, g
 
-
 # Database files whose schema this process has already ensured (SCRUM-40, defect D1).
 # shortcut: a file deleted while the app runs is not re-created until restart; fine for a local single-user MVP.
 _ensured: set[str] = set()

@@ -9,7 +9,12 @@ from securewaste import create_app
 
 def test_pdf_retention_works_on_a_fresh_database(tmp_path):
     app = create_app(
-        {"TESTING": True, "WTF_CSRF_ENABLED": False, "STORAGE_DIR": tmp_path / "s", "DATABASE_PATH": tmp_path / "new.db"}
+        {
+            "TESTING": True,
+            "WTF_CSRF_ENABLED": False,
+            "STORAGE_DIR": tmp_path / "s",
+            "DATABASE_PATH": tmp_path / "new.db",
+        }
     )
     doc = pymupdf.open()
     doc.new_page().insert_text((72, 72), "Contact sana@example.tn")
