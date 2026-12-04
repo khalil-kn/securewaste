@@ -1,0 +1,401 @@
+model,mode,id,format,expected,predicted,confidence,decision_source,requires_review,review_reason
+baseline-v1,hybrid,H001,press,Public,Public,0.301,ml,True,Low ML confidence
+baseline-v1,hybrid,H002,web,Public,Public,0.286,ml,True,Low ML confidence
+baseline-v1,hybrid,H003,notice,Public,Confidential,0.320,ml,True,Low ML confidence
+baseline-v1,hybrid,H004,blog,Public,Internal,0.298,ml,True,Low ML confidence
+baseline-v1,hybrid,H005,event,Public,Public,0.363,ml,True,Low ML confidence
+baseline-v1,hybrid,H006,guide,Public,Public,0.287,ml,True,Low ML confidence
+baseline-v1,hybrid,H007,product,Public,Public,0.396,ml,True,Low ML confidence
+baseline-v1,hybrid,H008,menu,Public,Public,0.289,ml,True,Low ML confidence
+baseline-v1,hybrid,H009,edu,Public,Internal,0.304,ml,True,Low ML confidence
+baseline-v1,hybrid,H010,job,Public,Public,0.301,ml,True,Low ML confidence
+baseline-v1,hybrid,H011,newsletter,Public,Public,0.393,ml,True,Low ML confidence
+baseline-v1,hybrid,H012,tips,Public,Internal,0.372,ml,True,Low ML confidence
+baseline-v1,hybrid,H013,fr_annonce,Public,Public,0.352,ml,True,Low ML confidence
+baseline-v1,hybrid,H014,faq,Public,Highly Confidential,0.287,ml,True,Low ML confidence
+baseline-v1,hybrid,H015,travel,Public,Public,0.400,ml,True,Low ML confidence
+baseline-v1,hybrid,H016,release_notes,Public,Public,0.370,ml,True,Low ML confidence
+baseline-v1,hybrid,H017,policy_public,Public,Public,0.365,ml,True,Low ML confidence
+baseline-v1,hybrid,H018,sports,Public,Internal,0.384,ml,True,Low ML confidence
+baseline-v1,hybrid,H019,edu2,Public,Confidential,0.291,ml,True,Low ML confidence
+baseline-v1,hybrid,H020,agenda_public,Public,Confidential,0.349,ml,True,Low ML confidence
+baseline-v1,hybrid,H021,recipe,Public,Public,0.300,ml,True,Low ML confidence
+baseline-v1,hybrid,H022,fr_conseil,Public,Internal,0.269,ml,True,Low ML confidence
+baseline-v1,hybrid,H023,announcement,Public,Public,0.441,ml,True,Low ML confidence
+baseline-v1,hybrid,H024,science,Public,Internal,0.295,ml,True,Low ML confidence
+baseline-v1,hybrid,H025,maintenance_public,Public,Confidential,0.379,ml,True,Low ML confidence
+baseline-v1,hybrid,H026,memo,Internal,Internal,0.333,ml,True,Low ML confidence
+baseline-v1,hybrid,H027,email,Internal,Internal,0.318,ml,True,Low ML confidence
+baseline-v1,hybrid,H028,chat,Internal,Internal,0.345,ml,True,Low ML confidence
+baseline-v1,hybrid,H029,ticket,Internal,Internal,0.353,ml,True,Low ML confidence
+baseline-v1,hybrid,H030,meeting,Internal,Public,0.295,ml,True,Low ML confidence
+baseline-v1,hybrid,H031,directory,Internal,Internal,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H032,onboarding,Internal,Internal,0.353,ml,True,Low ML confidence
+baseline-v1,hybrid,H033,plan,Internal,Internal,0.318,ml,True,Low ML confidence
+baseline-v1,hybrid,H034,fr_note,Internal,Internal,0.292,ml,True,Low ML confidence
+baseline-v1,hybrid,H035,process,Internal,Public,0.282,ml,True,Low ML confidence
+baseline-v1,hybrid,H036,email2,Internal,Internal,0.284,ml,True,Low ML confidence
+baseline-v1,hybrid,H037,training,Internal,Internal,0.287,ml,True,Low ML confidence
+baseline-v1,hybrid,H038,inventory,Internal,Internal,0.316,ml,True,Low ML confidence
+baseline-v1,hybrid,H039,incident_internal,Internal,Internal,0.327,ml,True,Low ML confidence
+baseline-v1,hybrid,H040,schedule,Internal,Public,0.315,ml,True,Low ML confidence
+baseline-v1,hybrid,H041,architecture,Internal,Internal,0.364,ml,True,Low ML confidence
+baseline-v1,hybrid,H042,survey,Internal,Internal,0.366,ml,True,Low ML confidence
+baseline-v1,hybrid,H043,jira_comment,Internal,Internal,0.331,ml,True,Low ML confidence
+baseline-v1,hybrid,H044,facilities,Internal,Internal,0.374,ml,True,Low ML confidence
+baseline-v1,hybrid,H045,standup,Internal,Internal,0.336,ml,True,Low ML confidence
+baseline-v1,hybrid,H046,policy_internal,Internal,Internal,0.301,ml,True,Low ML confidence
+baseline-v1,hybrid,H047,fr_email,Internal,Internal,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H048,capacity,Internal,Internal,0.337,ml,True,Low ML confidence
+baseline-v1,hybrid,H049,vendor_meeting,Internal,Internal,0.331,ml,True,Low ML confidence
+baseline-v1,hybrid,H050,dev_notes,Internal,Internal,0.301,ml,True,Low ML confidence
+baseline-v1,hybrid,H051,payslip,Confidential,Confidential,0.396,ml,True,Low ML confidence
+baseline-v1,hybrid,H052,bank,Confidential,Confidential,0.425,ml,True,Low ML confidence
+baseline-v1,hybrid,H053,hr,Confidential,Confidential,0.344,ml,True,Low ML confidence
+baseline-v1,hybrid,H054,medical,Confidential,Confidential,0.311,ml,True,Low ML confidence
+baseline-v1,hybrid,H055,contract,Confidential,Public,0.277,ml,True,Low ML confidence
+baseline-v1,hybrid,H056,marked,Confidential,Confidential,0.296,ml,True,Low ML confidence
+baseline-v1,hybrid,H057,card,Confidential,Confidential,0.408,ml,True,Low ML confidence
+baseline-v1,hybrid,H058,legal,Confidential,Internal,0.341,ml,True,Low ML confidence
+baseline-v1,hybrid,H059,merger,Confidential,Internal,0.295,ml,True,Low ML confidence
+baseline-v1,hybrid,H060,customer_list,Confidential,Internal,0.312,ml,True,Low ML confidence
+baseline-v1,hybrid,H061,id,Confidential,Confidential,0.381,ml,True,Low ML confidence
+baseline-v1,hybrid,H062,fr_salaire,Confidential,Internal,0.284,ml,True,Low ML confidence
+baseline-v1,hybrid,H063,performance,Confidential,Internal,0.305,ml,True,Low ML confidence
+baseline-v1,hybrid,H064,pricing,Confidential,Internal,0.304,ml,True,Low ML confidence
+baseline-v1,hybrid,H065,restricted,Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H066,insurance,Confidential,Confidential,0.310,ml,True,Low ML confidence
+baseline-v1,hybrid,H067,loan,Confidential,Confidential,0.288,ml,True,Low ML confidence
+baseline-v1,hybrid,H068,passport,Confidential,Confidential,0.451,ml,True,Low ML confidence
+baseline-v1,hybrid,H069,fr_contrat,Confidential,Internal,0.269,ml,True,Low ML confidence
+baseline-v1,hybrid,H070,budget,Confidential,Internal,0.293,ml,True,Low ML confidence
+baseline-v1,hybrid,H071,complaint,Confidential,Internal,0.375,ml,True,Low ML confidence
+baseline-v1,hybrid,H072,student,Confidential,Public,0.280,ml,True,Low ML confidence
+baseline-v1,hybrid,H073,bank_statement,Confidential,Confidential,0.409,ml,True,Low ML confidence
+baseline-v1,hybrid,H074,layoffs,Confidential,Internal,0.303,ml,True,Low ML confidence
+baseline-v1,hybrid,H075,background,Confidential,Confidential,0.276,ml,True,Low ML confidence
+baseline-v1,hybrid,H076,env,Highly Confidential,Highly Confidential,0.306,ml,True,Low ML confidence
+baseline-v1,hybrid,H077,chat_secret,Highly Confidential,Internal,0.353,ml,True,Low ML confidence
+baseline-v1,hybrid,H078,pem,Highly Confidential,Highly Confidential,0.463,ml,True,Low ML confidence
+baseline-v1,hybrid,H079,aws,Highly Confidential,Highly Confidential,0.281,ml,True,Low ML confidence
+baseline-v1,hybrid,H080,url_creds,Highly Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H081,recovery,Highly Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H082,api_key,Highly Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H083,wifi,Highly Confidential,Highly Confidential,0.362,ml,True,Low ML confidence
+baseline-v1,hybrid,H084,ssh,Highly Confidential,Highly Confidential,0.302,ml,True,Low ML confidence
+baseline-v1,hybrid,H085,jwt_secret,Highly Confidential,Internal,0.301,ml,True,Low ML confidence
+baseline-v1,hybrid,H086,fr_mdp,Highly Confidential,Internal,0.343,ml,True,Low ML confidence
+baseline-v1,hybrid,H087,token,Highly Confidential,Internal,0.275,ml,True,Low ML confidence
+baseline-v1,hybrid,H088,vault,Highly Confidential,Highly Confidential,0.302,ml,True,Low ML confidence
+baseline-v1,hybrid,H089,db_dump,Highly Confidential,Internal,0.313,ml,True,Low ML confidence
+baseline-v1,hybrid,H090,twofa,Highly Confidential,Internal,0.285,ml,True,Low ML confidence
+baseline-v1,hybrid,H091,cert,Highly Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+baseline-v1,hybrid,H092,smtp,Highly Confidential,Highly Confidential,0.330,ml,True,Low ML confidence
+baseline-v1,hybrid,H093,kube,Highly Confidential,Highly Confidential,0.322,ml,True,Low ML confidence
+baseline-v1,hybrid,H094,cloud_console,Highly Confidential,Internal,0.287,ml,True,Low ML confidence
+baseline-v1,hybrid,H095,bank_api,Highly Confidential,Highly Confidential,0.306,ml,True,Low ML confidence
+baseline-v1,hybrid,H096,router,Highly Confidential,Highly Confidential,0.326,ml,True,Low ML confidence
+baseline-v1,hybrid,H097,backup_key,Highly Confidential,Highly Confidential,0.328,ml,True,Low ML confidence
+baseline-v1,hybrid,H098,pin,Highly Confidential,Internal,0.290,ml,True,Low ML confidence
+baseline-v1,hybrid,H099,ci_secret,Highly Confidential,Internal,0.329,ml,True,Low ML confidence
+baseline-v1,hybrid,H100,fr_cle,Highly Confidential,Highly Confidential,0.337,ml,True,Low ML confidence
+baseline-v1,ml,H001,press,Public,Public,0.301,ml_only,,
+baseline-v1,ml,H002,web,Public,Public,0.286,ml_only,,
+baseline-v1,ml,H003,notice,Public,Confidential,0.320,ml_only,,
+baseline-v1,ml,H004,blog,Public,Internal,0.298,ml_only,,
+baseline-v1,ml,H005,event,Public,Public,0.363,ml_only,,
+baseline-v1,ml,H006,guide,Public,Public,0.287,ml_only,,
+baseline-v1,ml,H007,product,Public,Public,0.396,ml_only,,
+baseline-v1,ml,H008,menu,Public,Public,0.289,ml_only,,
+baseline-v1,ml,H009,edu,Public,Internal,0.304,ml_only,,
+baseline-v1,ml,H010,job,Public,Public,0.301,ml_only,,
+baseline-v1,ml,H011,newsletter,Public,Public,0.393,ml_only,,
+baseline-v1,ml,H012,tips,Public,Internal,0.372,ml_only,,
+baseline-v1,ml,H013,fr_annonce,Public,Public,0.352,ml_only,,
+baseline-v1,ml,H014,faq,Public,Highly Confidential,0.287,ml_only,,
+baseline-v1,ml,H015,travel,Public,Public,0.400,ml_only,,
+baseline-v1,ml,H016,release_notes,Public,Public,0.370,ml_only,,
+baseline-v1,ml,H017,policy_public,Public,Public,0.365,ml_only,,
+baseline-v1,ml,H018,sports,Public,Internal,0.384,ml_only,,
+baseline-v1,ml,H019,edu2,Public,Confidential,0.291,ml_only,,
+baseline-v1,ml,H020,agenda_public,Public,Confidential,0.349,ml_only,,
+baseline-v1,ml,H021,recipe,Public,Public,0.300,ml_only,,
+baseline-v1,ml,H022,fr_conseil,Public,Internal,0.269,ml_only,,
+baseline-v1,ml,H023,announcement,Public,Public,0.441,ml_only,,
+baseline-v1,ml,H024,science,Public,Internal,0.295,ml_only,,
+baseline-v1,ml,H025,maintenance_public,Public,Confidential,0.379,ml_only,,
+baseline-v1,ml,H026,memo,Internal,Internal,0.333,ml_only,,
+baseline-v1,ml,H027,email,Internal,Internal,0.318,ml_only,,
+baseline-v1,ml,H028,chat,Internal,Internal,0.345,ml_only,,
+baseline-v1,ml,H029,ticket,Internal,Internal,0.353,ml_only,,
+baseline-v1,ml,H030,meeting,Internal,Public,0.295,ml_only,,
+baseline-v1,ml,H031,directory,Internal,Public,0.342,ml_only,,
+baseline-v1,ml,H032,onboarding,Internal,Internal,0.353,ml_only,,
+baseline-v1,ml,H033,plan,Internal,Internal,0.318,ml_only,,
+baseline-v1,ml,H034,fr_note,Internal,Internal,0.292,ml_only,,
+baseline-v1,ml,H035,process,Internal,Public,0.282,ml_only,,
+baseline-v1,ml,H036,email2,Internal,Internal,0.284,ml_only,,
+baseline-v1,ml,H037,training,Internal,Internal,0.287,ml_only,,
+baseline-v1,ml,H038,inventory,Internal,Internal,0.316,ml_only,,
+baseline-v1,ml,H039,incident_internal,Internal,Internal,0.327,ml_only,,
+baseline-v1,ml,H040,schedule,Internal,Public,0.315,ml_only,,
+baseline-v1,ml,H041,architecture,Internal,Internal,0.364,ml_only,,
+baseline-v1,ml,H042,survey,Internal,Internal,0.366,ml_only,,
+baseline-v1,ml,H043,jira_comment,Internal,Internal,0.331,ml_only,,
+baseline-v1,ml,H044,facilities,Internal,Internal,0.374,ml_only,,
+baseline-v1,ml,H045,standup,Internal,Internal,0.336,ml_only,,
+baseline-v1,ml,H046,policy_internal,Internal,Internal,0.301,ml_only,,
+baseline-v1,ml,H047,fr_email,Internal,Public,0.315,ml_only,,
+baseline-v1,ml,H048,capacity,Internal,Internal,0.337,ml_only,,
+baseline-v1,ml,H049,vendor_meeting,Internal,Internal,0.331,ml_only,,
+baseline-v1,ml,H050,dev_notes,Internal,Internal,0.301,ml_only,,
+baseline-v1,ml,H051,payslip,Confidential,Confidential,0.396,ml_only,,
+baseline-v1,ml,H052,bank,Confidential,Confidential,0.425,ml_only,,
+baseline-v1,ml,H053,hr,Confidential,Confidential,0.344,ml_only,,
+baseline-v1,ml,H054,medical,Confidential,Confidential,0.311,ml_only,,
+baseline-v1,ml,H055,contract,Confidential,Public,0.277,ml_only,,
+baseline-v1,ml,H056,marked,Confidential,Confidential,0.296,ml_only,,
+baseline-v1,ml,H057,card,Confidential,Confidential,0.408,ml_only,,
+baseline-v1,ml,H058,legal,Confidential,Internal,0.341,ml_only,,
+baseline-v1,ml,H059,merger,Confidential,Internal,0.295,ml_only,,
+baseline-v1,ml,H060,customer_list,Confidential,Internal,0.312,ml_only,,
+baseline-v1,ml,H061,id,Confidential,Confidential,0.381,ml_only,,
+baseline-v1,ml,H062,fr_salaire,Confidential,Internal,0.284,ml_only,,
+baseline-v1,ml,H063,performance,Confidential,Internal,0.305,ml_only,,
+baseline-v1,ml,H064,pricing,Confidential,Internal,0.304,ml_only,,
+baseline-v1,ml,H065,restricted,Confidential,Internal,0.342,ml_only,,
+baseline-v1,ml,H066,insurance,Confidential,Confidential,0.310,ml_only,,
+baseline-v1,ml,H067,loan,Confidential,Confidential,0.288,ml_only,,
+baseline-v1,ml,H068,passport,Confidential,Confidential,0.451,ml_only,,
+baseline-v1,ml,H069,fr_contrat,Confidential,Internal,0.269,ml_only,,
+baseline-v1,ml,H070,budget,Confidential,Internal,0.293,ml_only,,
+baseline-v1,ml,H071,complaint,Confidential,Internal,0.375,ml_only,,
+baseline-v1,ml,H072,student,Confidential,Public,0.280,ml_only,,
+baseline-v1,ml,H073,bank_statement,Confidential,Confidential,0.409,ml_only,,
+baseline-v1,ml,H074,layoffs,Confidential,Internal,0.303,ml_only,,
+baseline-v1,ml,H075,background,Confidential,Confidential,0.276,ml_only,,
+baseline-v1,ml,H076,env,Highly Confidential,Highly Confidential,0.306,ml_only,,
+baseline-v1,ml,H077,chat_secret,Highly Confidential,Internal,0.353,ml_only,,
+baseline-v1,ml,H078,pem,Highly Confidential,Highly Confidential,0.463,ml_only,,
+baseline-v1,ml,H079,aws,Highly Confidential,Highly Confidential,0.281,ml_only,,
+baseline-v1,ml,H080,url_creds,Highly Confidential,Internal,0.266,ml_only,,
+baseline-v1,ml,H081,recovery,Highly Confidential,Confidential,0.252,ml_only,,
+baseline-v1,ml,H082,api_key,Highly Confidential,Confidential,0.291,ml_only,,
+baseline-v1,ml,H083,wifi,Highly Confidential,Highly Confidential,0.362,ml_only,,
+baseline-v1,ml,H084,ssh,Highly Confidential,Highly Confidential,0.302,ml_only,,
+baseline-v1,ml,H085,jwt_secret,Highly Confidential,Internal,0.301,ml_only,,
+baseline-v1,ml,H086,fr_mdp,Highly Confidential,Internal,0.343,ml_only,,
+baseline-v1,ml,H087,token,Highly Confidential,Internal,0.275,ml_only,,
+baseline-v1,ml,H088,vault,Highly Confidential,Highly Confidential,0.302,ml_only,,
+baseline-v1,ml,H089,db_dump,Highly Confidential,Internal,0.313,ml_only,,
+baseline-v1,ml,H090,twofa,Highly Confidential,Internal,0.285,ml_only,,
+baseline-v1,ml,H091,cert,Highly Confidential,Internal,0.278,ml_only,,
+baseline-v1,ml,H092,smtp,Highly Confidential,Highly Confidential,0.330,ml_only,,
+baseline-v1,ml,H093,kube,Highly Confidential,Highly Confidential,0.322,ml_only,,
+baseline-v1,ml,H094,cloud_console,Highly Confidential,Internal,0.287,ml_only,,
+baseline-v1,ml,H095,bank_api,Highly Confidential,Highly Confidential,0.306,ml_only,,
+baseline-v1,ml,H096,router,Highly Confidential,Highly Confidential,0.326,ml_only,,
+baseline-v1,ml,H097,backup_key,Highly Confidential,Highly Confidential,0.328,ml_only,,
+baseline-v1,ml,H098,pin,Highly Confidential,Internal,0.290,ml_only,,
+baseline-v1,ml,H099,ci_secret,Highly Confidential,Internal,0.329,ml_only,,
+baseline-v1,ml,H100,fr_cle,Highly Confidential,Highly Confidential,0.337,ml_only,,
+candidate-v3,hybrid,H001,press,Public,Public,0.305,ml,True,Low ML confidence
+candidate-v3,hybrid,H002,web,Public,Public,0.290,ml,True,Low ML confidence
+candidate-v3,hybrid,H003,notice,Public,Public,0.351,ml,True,Low ML confidence
+candidate-v3,hybrid,H004,blog,Public,Public,0.314,ml,True,Low ML confidence
+candidate-v3,hybrid,H005,event,Public,Public,0.461,ml,True,Low ML confidence
+candidate-v3,hybrid,H006,guide,Public,Public,0.353,ml,True,Low ML confidence
+candidate-v3,hybrid,H007,product,Public,Public,0.402,ml,True,Low ML confidence
+candidate-v3,hybrid,H008,menu,Public,Public,0.307,ml,True,Low ML confidence
+candidate-v3,hybrid,H009,edu,Public,Public,0.299,ml,True,Low ML confidence
+candidate-v3,hybrid,H010,job,Public,Public,0.308,ml,True,Low ML confidence
+candidate-v3,hybrid,H011,newsletter,Public,Public,0.321,ml,True,Low ML confidence
+candidate-v3,hybrid,H012,tips,Public,Internal,0.371,ml,True,Low ML confidence
+candidate-v3,hybrid,H013,fr_annonce,Public,Public,0.545,ml,True,Low ML confidence
+candidate-v3,hybrid,H014,faq,Public,Highly Confidential,0.286,ml,True,Low ML confidence
+candidate-v3,hybrid,H015,travel,Public,Public,0.378,ml,True,Low ML confidence
+candidate-v3,hybrid,H016,release_notes,Public,Public,0.404,ml,True,Low ML confidence
+candidate-v3,hybrid,H017,policy_public,Public,Internal,0.293,ml,True,Low ML confidence
+candidate-v3,hybrid,H018,sports,Public,Public,0.327,ml,True,Low ML confidence
+candidate-v3,hybrid,H019,edu2,Public,Internal,0.325,ml,True,Low ML confidence
+candidate-v3,hybrid,H020,agenda_public,Public,Public,0.359,ml,True,Low ML confidence
+candidate-v3,hybrid,H021,recipe,Public,Public,0.291,ml,True,Low ML confidence
+candidate-v3,hybrid,H022,fr_conseil,Public,Public,0.269,ml,True,Low ML confidence
+candidate-v3,hybrid,H023,announcement,Public,Public,0.386,ml,True,Low ML confidence
+candidate-v3,hybrid,H024,science,Public,Public,0.326,ml,True,Low ML confidence
+candidate-v3,hybrid,H025,maintenance_public,Public,Internal,0.285,ml,True,Low ML confidence
+candidate-v3,hybrid,H026,memo,Internal,Internal,0.423,ml,True,Low ML confidence
+candidate-v3,hybrid,H027,email,Internal,Internal,0.327,ml,True,Low ML confidence
+candidate-v3,hybrid,H028,chat,Internal,Internal,0.306,ml,True,Low ML confidence
+candidate-v3,hybrid,H029,ticket,Internal,Internal,0.351,ml,True,Low ML confidence
+candidate-v3,hybrid,H030,meeting,Internal,Public,0.326,ml,True,Low ML confidence
+candidate-v3,hybrid,H031,directory,Internal,Internal,0.357,ml,True,Low ML confidence
+candidate-v3,hybrid,H032,onboarding,Internal,Internal,0.354,ml,True,Low ML confidence
+candidate-v3,hybrid,H033,plan,Internal,Internal,0.354,ml,True,Low ML confidence
+candidate-v3,hybrid,H034,fr_note,Internal,Highly Confidential,0.277,ml,True,Low ML confidence
+candidate-v3,hybrid,H035,process,Internal,Internal,0.365,ml,True,Low ML confidence
+candidate-v3,hybrid,H036,email2,Internal,Internal,0.000,rule_override,True,Sensitive-content rule override
+candidate-v3,hybrid,H037,training,Internal,Internal,0.347,ml,True,Low ML confidence
+candidate-v3,hybrid,H038,inventory,Internal,Public,0.362,ml,True,Low ML confidence
+candidate-v3,hybrid,H039,incident_internal,Internal,Internal,0.278,ml,True,Low ML confidence
+candidate-v3,hybrid,H040,schedule,Internal,Internal,0.312,ml,True,Low ML confidence
+candidate-v3,hybrid,H041,architecture,Internal,Internal,0.327,ml,True,Low ML confidence
+candidate-v3,hybrid,H042,survey,Internal,Internal,0.418,ml,True,Low ML confidence
+candidate-v3,hybrid,H043,jira_comment,Internal,Public,0.403,ml,True,Low ML confidence
+candidate-v3,hybrid,H044,facilities,Internal,Internal,0.311,ml,True,Low ML confidence
+candidate-v3,hybrid,H045,standup,Internal,Internal,0.298,ml,True,Low ML confidence
+candidate-v3,hybrid,H046,policy_internal,Internal,Internal,0.454,ml,True,Low ML confidence
+candidate-v3,hybrid,H047,fr_email,Internal,Internal,0.346,ml,True,Low ML confidence
+candidate-v3,hybrid,H048,capacity,Internal,Internal,0.365,ml,True,Low ML confidence
+candidate-v3,hybrid,H049,vendor_meeting,Internal,Internal,0.327,ml,True,Low ML confidence
+candidate-v3,hybrid,H050,dev_notes,Internal,Public,0.302,ml,True,Low ML confidence
+candidate-v3,hybrid,H051,payslip,Confidential,Confidential,0.419,ml,True,Low ML confidence
+candidate-v3,hybrid,H052,bank,Confidential,Confidential,0.367,ml,True,Low ML confidence
+candidate-v3,hybrid,H053,hr,Confidential,Confidential,0.327,ml,True,Low ML confidence
+candidate-v3,hybrid,H054,medical,Confidential,Confidential,0.278,ml,True,Low ML confidence
+candidate-v3,hybrid,H055,contract,Confidential,Confidential,0.303,ml,True,Low ML confidence
+candidate-v3,hybrid,H056,marked,Confidential,Confidential,0.283,ml,True,Low ML confidence
+candidate-v3,hybrid,H057,card,Confidential,Confidential,0.407,ml,True,Low ML confidence
+candidate-v3,hybrid,H058,legal,Confidential,Public,0.283,ml,True,Low ML confidence
+candidate-v3,hybrid,H059,merger,Confidential,Internal,0.342,ml,True,Low ML confidence
+candidate-v3,hybrid,H060,customer_list,Confidential,Public,0.366,ml,True,Low ML confidence
+candidate-v3,hybrid,H061,id,Confidential,Confidential,0.480,ml,True,Low ML confidence
+candidate-v3,hybrid,H062,fr_salaire,Confidential,Public,0.269,ml,True,Low ML confidence
+candidate-v3,hybrid,H063,performance,Confidential,Internal,0.307,ml,True,Low ML confidence
+candidate-v3,hybrid,H064,pricing,Confidential,Internal,0.363,ml,True,Low ML confidence
+candidate-v3,hybrid,H065,restricted,Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+candidate-v3,hybrid,H066,insurance,Confidential,Confidential,0.300,ml,True,Low ML confidence
+candidate-v3,hybrid,H067,loan,Confidential,Public,0.275,ml,True,Low ML confidence
+candidate-v3,hybrid,H068,passport,Confidential,Confidential,0.341,ml,True,Low ML confidence
+candidate-v3,hybrid,H069,fr_contrat,Confidential,Confidential,0.284,ml,True,Low ML confidence
+candidate-v3,hybrid,H070,budget,Confidential,Public,0.273,ml,True,Low ML confidence
+candidate-v3,hybrid,H071,complaint,Confidential,Public,0.347,ml,True,Low ML confidence
+candidate-v3,hybrid,H072,student,Confidential,Public,0.340,ml,True,Low ML confidence
+candidate-v3,hybrid,H073,bank_statement,Confidential,Confidential,0.291,ml,True,Low ML confidence
+candidate-v3,hybrid,H074,layoffs,Confidential,Internal,0.280,ml,True,Low ML confidence
+candidate-v3,hybrid,H075,background,Confidential,Confidential,0.262,ml,True,Low ML confidence
+candidate-v3,hybrid,H076,env,Highly Confidential,Highly Confidential,0.367,ml,True,Low ML confidence
+candidate-v3,hybrid,H077,chat_secret,Highly Confidential,Internal,0.294,ml,True,Low ML confidence
+candidate-v3,hybrid,H078,pem,Highly Confidential,Highly Confidential,0.558,ml,True,Low ML confidence
+candidate-v3,hybrid,H079,aws,Highly Confidential,Highly Confidential,0.300,ml,True,Low ML confidence
+candidate-v3,hybrid,H080,url_creds,Highly Confidential,Highly Confidential,0.000,rule_override,True,Sensitive-content rule override
+candidate-v3,hybrid,H081,recovery,Highly Confidential,Highly Confidential,0.328,ml,True,Low ML confidence
+candidate-v3,hybrid,H082,api_key,Highly Confidential,Highly Confidential,0.318,ml,True,Low ML confidence
+candidate-v3,hybrid,H083,wifi,Highly Confidential,Highly Confidential,0.334,ml,True,Low ML confidence
+candidate-v3,hybrid,H084,ssh,Highly Confidential,Highly Confidential,0.312,ml,True,Low ML confidence
+candidate-v3,hybrid,H085,jwt_secret,Highly Confidential,Highly Confidential,0.299,ml,True,Low ML confidence
+candidate-v3,hybrid,H086,fr_mdp,Highly Confidential,Public,0.258,ml,True,Low ML confidence
+candidate-v3,hybrid,H087,token,Highly Confidential,Highly Confidential,0.330,ml,True,Low ML confidence
+candidate-v3,hybrid,H088,vault,Highly Confidential,Highly Confidential,0.322,ml,True,Low ML confidence
+candidate-v3,hybrid,H089,db_dump,Highly Confidential,Internal,0.301,ml,True,Low ML confidence
+candidate-v3,hybrid,H090,twofa,Highly Confidential,Highly Confidential,0.346,ml,True,Low ML confidence
+candidate-v3,hybrid,H091,cert,Highly Confidential,Highly Confidential,0.356,ml,True,Low ML confidence
+candidate-v3,hybrid,H092,smtp,Highly Confidential,Highly Confidential,0.321,ml,True,Low ML confidence
+candidate-v3,hybrid,H093,kube,Highly Confidential,Highly Confidential,0.340,ml,True,Low ML confidence
+candidate-v3,hybrid,H094,cloud_console,Highly Confidential,Highly Confidential,0.386,ml,True,Low ML confidence
+candidate-v3,hybrid,H095,bank_api,Highly Confidential,Highly Confidential,0.336,ml,True,Low ML confidence
+candidate-v3,hybrid,H096,router,Highly Confidential,Highly Confidential,0.403,ml,True,Low ML confidence
+candidate-v3,hybrid,H097,backup_key,Highly Confidential,Highly Confidential,0.524,ml,True,Low ML confidence
+candidate-v3,hybrid,H098,pin,Highly Confidential,Public,0.287,ml,True,Low ML confidence
+candidate-v3,hybrid,H099,ci_secret,Highly Confidential,Public,0.323,ml,True,Low ML confidence
+candidate-v3,hybrid,H100,fr_cle,Highly Confidential,Highly Confidential,0.472,ml,True,Low ML confidence
+candidate-v3,ml,H001,press,Public,Public,0.305,ml_only,,
+candidate-v3,ml,H002,web,Public,Public,0.290,ml_only,,
+candidate-v3,ml,H003,notice,Public,Public,0.351,ml_only,,
+candidate-v3,ml,H004,blog,Public,Public,0.314,ml_only,,
+candidate-v3,ml,H005,event,Public,Public,0.461,ml_only,,
+candidate-v3,ml,H006,guide,Public,Public,0.353,ml_only,,
+candidate-v3,ml,H007,product,Public,Public,0.402,ml_only,,
+candidate-v3,ml,H008,menu,Public,Public,0.307,ml_only,,
+candidate-v3,ml,H009,edu,Public,Public,0.299,ml_only,,
+candidate-v3,ml,H010,job,Public,Public,0.308,ml_only,,
+candidate-v3,ml,H011,newsletter,Public,Public,0.321,ml_only,,
+candidate-v3,ml,H012,tips,Public,Internal,0.371,ml_only,,
+candidate-v3,ml,H013,fr_annonce,Public,Public,0.545,ml_only,,
+candidate-v3,ml,H014,faq,Public,Highly Confidential,0.286,ml_only,,
+candidate-v3,ml,H015,travel,Public,Public,0.378,ml_only,,
+candidate-v3,ml,H016,release_notes,Public,Public,0.404,ml_only,,
+candidate-v3,ml,H017,policy_public,Public,Internal,0.293,ml_only,,
+candidate-v3,ml,H018,sports,Public,Public,0.327,ml_only,,
+candidate-v3,ml,H019,edu2,Public,Internal,0.325,ml_only,,
+candidate-v3,ml,H020,agenda_public,Public,Public,0.359,ml_only,,
+candidate-v3,ml,H021,recipe,Public,Public,0.291,ml_only,,
+candidate-v3,ml,H022,fr_conseil,Public,Public,0.269,ml_only,,
+candidate-v3,ml,H023,announcement,Public,Public,0.386,ml_only,,
+candidate-v3,ml,H024,science,Public,Public,0.326,ml_only,,
+candidate-v3,ml,H025,maintenance_public,Public,Internal,0.285,ml_only,,
+candidate-v3,ml,H026,memo,Internal,Internal,0.423,ml_only,,
+candidate-v3,ml,H027,email,Internal,Internal,0.327,ml_only,,
+candidate-v3,ml,H028,chat,Internal,Internal,0.306,ml_only,,
+candidate-v3,ml,H029,ticket,Internal,Internal,0.351,ml_only,,
+candidate-v3,ml,H030,meeting,Internal,Public,0.326,ml_only,,
+candidate-v3,ml,H031,directory,Internal,Internal,0.357,ml_only,,
+candidate-v3,ml,H032,onboarding,Internal,Internal,0.354,ml_only,,
+candidate-v3,ml,H033,plan,Internal,Internal,0.354,ml_only,,
+candidate-v3,ml,H034,fr_note,Internal,Highly Confidential,0.277,ml_only,,
+candidate-v3,ml,H035,process,Internal,Internal,0.365,ml_only,,
+candidate-v3,ml,H036,email2,Internal,Public,0.291,ml_only,,
+candidate-v3,ml,H037,training,Internal,Internal,0.347,ml_only,,
+candidate-v3,ml,H038,inventory,Internal,Public,0.362,ml_only,,
+candidate-v3,ml,H039,incident_internal,Internal,Internal,0.278,ml_only,,
+candidate-v3,ml,H040,schedule,Internal,Internal,0.312,ml_only,,
+candidate-v3,ml,H041,architecture,Internal,Internal,0.327,ml_only,,
+candidate-v3,ml,H042,survey,Internal,Internal,0.418,ml_only,,
+candidate-v3,ml,H043,jira_comment,Internal,Public,0.403,ml_only,,
+candidate-v3,ml,H044,facilities,Internal,Internal,0.311,ml_only,,
+candidate-v3,ml,H045,standup,Internal,Internal,0.298,ml_only,,
+candidate-v3,ml,H046,policy_internal,Internal,Internal,0.454,ml_only,,
+candidate-v3,ml,H047,fr_email,Internal,Internal,0.346,ml_only,,
+candidate-v3,ml,H048,capacity,Internal,Internal,0.365,ml_only,,
+candidate-v3,ml,H049,vendor_meeting,Internal,Internal,0.327,ml_only,,
+candidate-v3,ml,H050,dev_notes,Internal,Public,0.302,ml_only,,
+candidate-v3,ml,H051,payslip,Confidential,Confidential,0.419,ml_only,,
+candidate-v3,ml,H052,bank,Confidential,Confidential,0.367,ml_only,,
+candidate-v3,ml,H053,hr,Confidential,Confidential,0.327,ml_only,,
+candidate-v3,ml,H054,medical,Confidential,Confidential,0.278,ml_only,,
+candidate-v3,ml,H055,contract,Confidential,Confidential,0.303,ml_only,,
+candidate-v3,ml,H056,marked,Confidential,Confidential,0.283,ml_only,,
+candidate-v3,ml,H057,card,Confidential,Confidential,0.407,ml_only,,
+candidate-v3,ml,H058,legal,Confidential,Public,0.283,ml_only,,
+candidate-v3,ml,H059,merger,Confidential,Internal,0.342,ml_only,,
+candidate-v3,ml,H060,customer_list,Confidential,Public,0.366,ml_only,,
+candidate-v3,ml,H061,id,Confidential,Confidential,0.480,ml_only,,
+candidate-v3,ml,H062,fr_salaire,Confidential,Public,0.269,ml_only,,
+candidate-v3,ml,H063,performance,Confidential,Internal,0.307,ml_only,,
+candidate-v3,ml,H064,pricing,Confidential,Internal,0.363,ml_only,,
+candidate-v3,ml,H065,restricted,Confidential,Confidential,0.340,ml_only,,
+candidate-v3,ml,H066,insurance,Confidential,Confidential,0.300,ml_only,,
+candidate-v3,ml,H067,loan,Confidential,Public,0.275,ml_only,,
+candidate-v3,ml,H068,passport,Confidential,Confidential,0.341,ml_only,,
+candidate-v3,ml,H069,fr_contrat,Confidential,Confidential,0.284,ml_only,,
+candidate-v3,ml,H070,budget,Confidential,Public,0.273,ml_only,,
+candidate-v3,ml,H071,complaint,Confidential,Public,0.347,ml_only,,
+candidate-v3,ml,H072,student,Confidential,Public,0.340,ml_only,,
+candidate-v3,ml,H073,bank_statement,Confidential,Confidential,0.291,ml_only,,
+candidate-v3,ml,H074,layoffs,Confidential,Internal,0.280,ml_only,,
+candidate-v3,ml,H075,background,Confidential,Confidential,0.262,ml_only,,
+candidate-v3,ml,H076,env,Highly Confidential,Highly Confidential,0.367,ml_only,,
+candidate-v3,ml,H077,chat_secret,Highly Confidential,Internal,0.294,ml_only,,
+candidate-v3,ml,H078,pem,Highly Confidential,Highly Confidential,0.558,ml_only,,
+candidate-v3,ml,H079,aws,Highly Confidential,Highly Confidential,0.300,ml_only,,
+candidate-v3,ml,H080,url_creds,Highly Confidential,Confidential,0.264,ml_only,,
+candidate-v3,ml,H081,recovery,Highly Confidential,Highly Confidential,0.328,ml_only,,
+candidate-v3,ml,H082,api_key,Highly Confidential,Highly Confidential,0.318,ml_only,,
+candidate-v3,ml,H083,wifi,Highly Confidential,Highly Confidential,0.334,ml_only,,
+candidate-v3,ml,H084,ssh,Highly Confidential,Highly Confidential,0.312,ml_only,,
+candidate-v3,ml,H085,jwt_secret,Highly Confidential,Highly Confidential,0.299,ml_only,,
+candidate-v3,ml,H086,fr_mdp,Highly Confidential,Public,0.258,ml_only,,
+candidate-v3,ml,H087,token,Highly Confidential,Highly Confidential,0.330,ml_only,,
+candidate-v3,ml,H088,vault,Highly Confidential,Highly Confidential,0.322,ml_only,,
+candidate-v3,ml,H089,db_dump,Highly Confidential,Internal,0.301,ml_only,,
+candidate-v3,ml,H090,twofa,Highly Confidential,Highly Confidential,0.346,ml_only,,
+candidate-v3,ml,H091,cert,Highly Confidential,Highly Confidential,0.356,ml_only,,
+candidate-v3,ml,H092,smtp,Highly Confidential,Highly Confidential,0.321,ml_only,,
+candidate-v3,ml,H093,kube,Highly Confidential,Highly Confidential,0.340,ml_only,,
+candidate-v3,ml,H094,cloud_console,Highly Confidential,Highly Confidential,0.386,ml_only,,
+candidate-v3,ml,H095,bank_api,Highly Confidential,Highly Confidential,0.336,ml_only,,
+candidate-v3,ml,H096,router,Highly Confidential,Highly Confidential,0.403,ml_only,,
+candidate-v3,ml,H097,backup_key,Highly Confidential,Highly Confidential,0.524,ml_only,,
+candidate-v3,ml,H098,pin,Highly Confidential,Public,0.287,ml_only,,
+candidate-v3,ml,H099,ci_secret,Highly Confidential,Public,0.323,ml_only,,
+candidate-v3,ml,H100,fr_cle,Highly Confidential,Highly Confidential,0.472,ml_only,,
