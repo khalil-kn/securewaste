@@ -12,7 +12,11 @@ import re
 from urllib import error, request
 from urllib.parse import urlencode
 
+from securewaste.services.sync_service import _NoRedirect, _url_is_safe
+
 log = logging.getLogger(__name__)
+_opener = request.build_opener(_NoRedirect)
+_MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 
 
 class CloudError(Exception):
@@ -47,7 +51,7 @@ def get_json(config, token: str, path: str, params: dict | None = None) -> dict:
 def request_json(config, token: str, method: str, path: str, params: dict | None = None, body: dict | None = None):
     """Call the cloud API as the signed-in user. Bodies are JSON; the token only travels in the header."""
     base = config["CLOUD_API_URL"]
-    if not base:
+    if not base or not _url_is_safe(base):
         raise CloudError("not_configured")
     query = urlencode({k: v for k, v in (params or {}).items() if v not in (None, "")})
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
@@ -59,8 +63,14 @@ def request_json(config, token: str, method: str, path: str, params: dict | None
         f"{base}{path}{'?' + query if query else ''}", data=data, method=method, headers=headers
     )
     try:
-        with request.urlopen(req, timeout=config["SYNC_TIMEOUT_SECONDS"]) as resp:  # noqa: S310
-            return json.loads(resp.read())
+        with _opener.open(req, timeout=config["SYNC_TIMEOUT_SECONDS"]) as resp:  # noqa: S310
+            raw = resp.read(_MAX_RESPONSE_BYTES + 1)
+            if len(raw) > _MAX_RESPONSE_BYTES:
+                raise CloudError("unavailable")
+            result = json.loads(raw)
+            if not isinstance(result, dict):
+                raise CloudError("unavailable")
+            return result
     except error.HTTPError as exc:
         raise CloudError(_KINDS.get(exc.code, "unavailable"), _error_code(exc)) from None
     except (error.URLError, TimeoutError, OSError, ValueError):
