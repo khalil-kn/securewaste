@@ -90,12 +90,13 @@ def _spans(text: str, candidates) -> list[tuple[int, int, Category]]:
     """Every range to mask: each candidate's own range plus every other occurrence of its value."""
     raw: list[tuple[int, int, Category]] = []
     for c in candidates:
+        masking_category = Category.SECRET if c.rule_id == "keyword.salary_amount" else c.category
         if 0 <= c.char_start < c.char_end <= len(text):
-            raw.append((c.char_start, c.char_end, c.category))
+            raw.append((c.char_start, c.char_end, masking_category))
         if c.raw_value:
             i = text.find(c.raw_value)
             while i != -1:
-                raw.append((i, i + len(c.raw_value), c.category))
+                raw.append((i, i + len(c.raw_value), masking_category))
                 i = text.find(c.raw_value, i + 1)
 
     for pattern in _SECRET_PATTERNS:
