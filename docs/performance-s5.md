@@ -20,7 +20,7 @@ reported as they are.
 
 | Item | Value |
 |---|---|
-| Commit | `42dd7fb` (before fixes); after fixes: `integration/s5-local` `01763fd` (local) |
+| Commit | `42dd7fb` (before fixes); after fixes: local `integration/s5-local` (evidence generated at `01763fd`; later commits change only docs and test fixtures) |
 | Machine | Linux x86-64 container, 2 vCPU · Python 3.13.18 · SQLite 3.53.1 · PostgreSQL 16.15 (time zone Africa/Tunis) |
 | Packages | Flask 3.1.3, PyMuPDF 1.28.2, scikit-learn 1.6.1, psycopg 3.3.9, Werkzeug 3.1.9 |
 | Configuration | Defaults: 10 MB, 100 pages, 2,000,000 characters, sync off unless stated, risk on, model baseline-v1 |

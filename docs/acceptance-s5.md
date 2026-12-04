@@ -6,7 +6,7 @@ Owner: Khalil Knaissi · Date: 4 Dec 2026 · Status: **not ready to close**: 2 h
 
 | Item | Value |
 |---|---|
-| Candidate | `main` @ `42dd7fb` (4 Dec 2026). Fixes tested on top of it: local `integration/s5-local` @ `01763fd` |
+| Candidate | `main` @ `42dd7fb` (4 Dec 2026). Fixes tested on top of it: local branch `integration/s5-local` |
 | Environment | Linux x86-64, Python 3.13.18, SQLite 3.53.1, PostgreSQL 16.15 (isolated local DB, time zone Africa/Tunis) |
 | Configuration | Defaults (10 MB, 100 pages, 2 M characters), risk on, model baseline-v1. No secret values recorded |
 | Setup | `pip install -r requirements-dev.txt`, `psql … < cloud_api/schema.sql`, `pytest -q`, `ruff check .` |
@@ -16,9 +16,9 @@ Owner: Khalil Knaissi · Date: 4 Dec 2026 · Status: **not ready to close**: 2 h
 
 | Run | Tests | Passed | Failed | Notes |
 |---|---|---|---|---|
-| `main` `42dd7fb` + new acceptance tests | 748 | 744 | 3 + 1 | 3 = D3 (time zone), 1 = D1 (fresh install); A07 expected failure (D4) |
-| `integration/s5-local` `01763fd` (with fixes D1, D3, D5) | 748 | 747 | 0 | 1 expected failure: A07 salary (D4, Nour's fix not merged) |
-| `ruff check .` / `ruff format --check .` | – | clean | – | on both |
+| `main` `42dd7fb` + new acceptance tests (`test/scrum-38-acceptance`) | 717 | 712 | 4 | 3 = D3 (time zone), 1 = D1 (fresh install); plus A07 expected failure (D4) |
+| `integration/s5-local` = acceptance branch + fixes D1, D3, D5 | 748 | 747 | 0 | 1 expected failure: A07 salary (D4, Nour's fix not merged) |
+| `ruff check .` / `ruff format --check .` | – | clean | – | on both. Runs started from a clean checkout (generated fixtures deleted) |
 
 New files: `tests/acceptance/test_s5_acceptance.py`, fixtures in `tests/fixtures/acceptance_s5/` (F01 2-page
 Google Docs PDF, F02 3-page PDF; fictional data), holdout in `tests/fixtures/holdout_s5/`.
