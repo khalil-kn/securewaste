@@ -54,6 +54,22 @@
 
         {% endfor %}
 
+        <div class="sw-notice" id="redaction-limits">
+            <p>Redaction covers selectable text in this PDF only. Scanned images are not read (no OCR),
+               so text inside images is not removed. The output is checked by extracting its text again;
+               this is not a full forensic sanitization.</p>
+        </div>
+
+        <label>
+            <input type="checkbox"
+                   name="confirm_irreversible"
+                   value="yes"
+                   required
+                   aria-describedby="redaction-limits">
+            I understand the selected text will be permanently removed from the new copy.
+            The original PDF stays unchanged.
+        </label>
+
         <button type="submit" class="sw-btn">
             Generate sanitized PDF
         </button>
