@@ -1,0 +1,16 @@
+{% extends "dash_layout.html" %}
+{% set current = 'history' %}
+{% from "insights_parts.html" import filters, scans_table, pager %}
+{% block title %}My history{% endblock %}
+{% block content %}
+<header class="sw-pagehead">
+  <h1>My scan history</h1>
+  <p class="sw-lead">Your own scans only. Each entry holds metadata, never the document <span class="si-redact" role="img" aria-label="not stored"></span></p>
+</header>
+<section class="reg" aria-labelledby="h-h">
+  <div class="reg-h"><h2 id="h-h">{{ listing.total }} scan{{ '' if listing.total == 1 else 's' }}</h2><span>your scans only</span></div>
+  {{ filters(form, 'insights.history') }}
+  {{ scans_table(listing['items'], 'My scans, metadata only') }}
+  {{ pager(pager_, 'insights.history', query) }}
+</section>
+{% endblock %}

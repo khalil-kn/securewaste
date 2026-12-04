@@ -1,0 +1,35 @@
+{% extends "dash_layout.html" %}
+{% set current = 'overview' %}
+{% from "insights_parts.html" import filters, scans_table, pager %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+{% set total = stats.totals.scans %}
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-l">
+    <h1 id="hero-h">Scan overview</h1>
+    <p class="sw-lead">We record that a document was handled and how sensitive it was, <span class="si-redact" role="img" aria-label="never"></span> never what it said.</p>
+    <p class="si-total"><b class="sw-num">{{ total }}</b> <span>scan{{ '' if total == 1 else 's' }} registered in this range</span></p>
+  </div>
+  {% if total %}
+  <ul class="placs" aria-label="Scans per sensitivity class">
+    {% for name, n in by_class.items() %}
+    <li class="plac plac-{{ name.split()[0]|lower }}"><span class="plac-d" aria-hidden="true"><b class="sw-num">{{ n }}</b></span><span class="si-sr">{{ n }} scans</span><span class="plac-n">{{ name }}</span><span class="plac-p">{{ (n * 100 / total)|round|int }}% of scans</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="si-empty" role="status">No scans in this range.</p>
+  {% endif %}
+</section>
+<section class="note" aria-label="Risk, scored separately from the class">
+  {% for name, n in [('High', by_risk.get('High', 0)), ('Medium', by_risk.get('Medium', 0)), ('Low', by_risk.get('Low', 0)), ('Not rated', by_risk.get('unrated', 0))] %}
+  <div><b class="sw-num">{{ n }}</b><span>Risk: {{ name }}</span></div>
+  {% endfor %}
+</section>
+<section class="reg" aria-labelledby="recent-h">
+  <div class="reg-h"><h2 id="recent-h">Recent scans{% if label %} · {{ label }}{% endif %}</h2><span>metadata only</span></div>
+  {{ filters(form, 'insights.overview', classifications, label) }}
+  {{ scans_table(listing['items'], 'Scans, metadata only') }}
+  {% if listing.capped %}<p class="sw-muted" role="status">Showing the first 1000 scans in this range for this filter. Narrow the dates to see more.</p>{% endif %}
+  {{ pager(pager_, 'insights.overview', query) }}
+</section>
+{% endblock %}

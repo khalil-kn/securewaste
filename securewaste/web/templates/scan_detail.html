@@ -1,0 +1,22 @@
+{% extends "dash_layout.html" %}
+{% set current = 'history' if access.scope == 'own' else 'overview' %}
+{% from "insights_parts.html" import risk, dia %}
+{% block title %}Scan detail{% endblock %}
+{% block content %}
+<header class="sw-pagehead"><h1>Scan detail</h1><p class="sw-lead">Metadata only. The document and its findings are not stored in the cloud.</p></header>
+<section class="si-facts" aria-label="Key facts">
+  <div class="si-fact"><span>Classification</span><b>{{ dia(scan.classification) }}{{ scan.classification }}</b></div>
+  <div class="si-fact"><span>Risk</span><b>{{ risk(scan.risk) }}</b></div>
+  <div class="si-fact"><span>Emails found</span><b class="sw-num">{{ scan.counts.email }}</b></div>
+  <div class="si-fact"><span>Phones found</span><b class="sw-num">{{ scan.counts.phone }}</b></div>
+  <div class="si-fact"><span>Keywords found</span><b class="sw-num">{{ scan.counts.keyword }}</b></div>
+</section>
+<section class="sw-card sw-stack">
+  <dl class="sw-dl">
+    <div><dt>Time (UTC)</dt><dd class="sw-num">{{ scan.timestamp[:19]|replace('T', ' ') }}</dd></div>
+    <div><dt>Document</dt><dd><span class="si-redact" role="img" aria-label="Not stored in the cloud"></span></dd></div>
+    <div><dt>Scan id</dt><dd><code>{{ scan.event_id }}</code></dd></div>
+  </dl>
+</section>
+<div class="sw-actions"><a class="sw-btn" href="{{ url_for('insights.overview' if access.scope == 'org' else 'insights.history') }}">Back to the list</a></div>
+{% endblock %}

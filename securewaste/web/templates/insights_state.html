@@ -1,0 +1,13 @@
+{% extends "dash_layout.html" %}
+{% set current = '' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="sw-card sw-stack si-state" role="alert" aria-live="polite" data-state="{{ kind }}">
+  <h1 class="sw-card-title">{{ title }}</h1>
+  <p class="sw-secondary">{{ message }}</p>
+  <div class="sw-actions">
+    {% if kind == 'unavailable' or kind == 'not_configured' %}<a class="sw-btn" href="">Retry</a>{% endif %}
+    {% if access %}<a class="sw-btn" href="{{ url_for('insights.overview' if access.scope == 'org' else 'insights.history') }}">Back to my dashboard</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

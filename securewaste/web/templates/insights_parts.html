@@ -1,0 +1,66 @@
+{# Shared pieces of the dashboard pages. Metadata only: never print a filename, snippet or finding value. #}
+{% macro dia(label) %}<span class="dia dia-{{ label.split()[0]|lower }}" aria-hidden="true"></span>{% endmacro %}
+
+{% macro risk(value) %}
+{% if value %}<span class="si-risk si-risk-{{ value|lower }}">{{ value }}</span>{% else %}<span class="si-risk si-risk-none" title="No risk was reported for this scan">Not rated</span>{% endif %}
+{% endmacro %}
+
+{% macro filters(form, endpoint, classifications=none, label='') %}
+<form class="si-filter" method="get" action="{{ url_for(endpoint) }}" aria-label="Filters">
+  <label>From <input type="date" name="from" value="{{ form['from'] }}"></label>
+  <label>To <input type="date" name="to" value="{{ form['to'] }}"></label>
+  {% if classifications %}
+  <label>Classification
+    <select name="classification">
+      <option value="">All four labels</option>
+      {% for c in classifications %}<option value="{{ c }}"{% if c == label %} selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <button class="sw-btn sw-btn-primary" type="submit">Apply</button>
+  <a class="sw-btn" href="{{ url_for(endpoint) }}">Reset</a>
+</form>
+{% endmacro %}
+
+{% macro scans_table(items, caption) %}
+{% if items %}
+<div class="si-scroll" tabindex="0" role="region" aria-label="{{ caption }}">
+  <table class="si-table si-table-scans">
+    <caption class="si-sr">{{ caption }}</caption>
+    <thead><tr><th scope="col">Scan</th><th scope="col">Received (UTC)</th><th scope="col">Class</th><th scope="col">Risk</th><th scope="col">Emails</th><th scope="col">Phones</th><th scope="col">Keywords</th><th scope="col">Contents</th><th scope="col"><span class="si-sr">Open</span></th></tr></thead>
+    <tbody>
+    {% for s in items %}
+      <tr>
+        <td data-label="Scan"><b class="cn">SW-{{ s.event_id[-4:]|upper }}</b></td>
+        <td class="sw-num" data-label="Received (UTC)">{{ s.timestamp[:16]|replace('T', ' ') }}</td>
+        <td data-label="Class">{{ dia(s.classification) }}{{ s.classification }}</td>
+        <td data-label="Risk">{{ risk(s.risk) }}</td>
+        <td class="sw-num" data-label="Emails">{{ s.counts.email }}</td><td class="sw-num" data-label="Phones">{{ s.counts.phone }}</td><td class="sw-num" data-label="Keywords">{{ s.counts.keyword }}</td>
+        <td data-label="Contents"><span class="si-redact" role="img" aria-label="Contents not stored"></span></td>
+        <td class="act"><a href="{{ url_for('insights.scan_detail', event_id=s.event_id) }}">Details<span class="si-sr"> for scan at {{ s.timestamp[:16] }}</span></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="si-empty" role="status">No scans match these filters.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro pager(p, endpoint, query) %}
+{% if p.pages > 1 %}
+<nav class="si-pager" aria-label="Pages">
+  <span>Page {{ p.page }} of {{ p.pages }}</span>
+  <span>
+    {% if p.has_prev %}<a class="sw-btn" rel="prev" href="{{ url_for(endpoint, **query(page=p.page - 1)) }}">Previous</a>{% endif %}
+    {% if p.has_next %}<a class="sw-btn" rel="next" href="{{ url_for(endpoint, **query(page=p.page + 1)) }}">Next</a>{% endif %}
+  </span>
+</nav>
+{% endif %}
+{% endmacro %}
+
+{% macro notices(message, ok) %}
+{% if message %}<div role="alert" class="sw-alert sw-alert-error"><p>{{ message }}</p></div>{% endif %}
+{% if ok %}<div role="status" class="sw-alert sw-alert-success"><p>{{ ok }}</p></div>{% endif %}
+{% endmacro %}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · SecureWaste</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
+</head>
+<body>
+  <a class="skip" href="#token">Skip to sign in</a>
+  <main class="sl-page" id="main">
+    <section class="sl-story" aria-labelledby="story-h">
+      <p class="sl-brand">SecureWaste</p>
+      <h1 id="story-h">See what was scanned, never the documents</h1>
+      <p class="sl-lead">Each file is scanned on the employee's own computer. This dashboard receives five facts about the scan and nothing from inside the file.</p>
+      <div class="sl-frame" aria-hidden="true">
+        <div class="sl-frame-top"><b>Scan overview</b><span>sample data</span></div>
+        <div class="sl-diamonds">
+          <div class="plac"><span class="plac-d"><b>412</b></span></div>
+          <div class="plac plac-internal"><span class="plac-d"><b>655</b></span></div>
+          <div class="plac plac-confidential"><span class="plac-d"><b>388</b></span></div>
+          <div class="plac plac-highly"><span class="plac-d"><b>143</b></span></div>
+        </div>
+        <div class="sl-rows">
+          <div><b class="cn">SW-A9F2</b><span class="si-redact"></span><span class="si-risk si-risk-high">High</span></div>
+          <div><b class="cn">SW-7C41</b><span class="si-redact"></span><span class="si-risk si-risk-medium">Medium</span></div>
+          <div><b class="cn">SW-52BD</b><span class="si-redact"></span><span class="si-risk si-risk-none">Not rated</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sl-card" aria-labelledby="signin-h">
+      <h2 id="signin-h">Sign in</h2>
+      <p class="sw-secondary">Use your personal access token. Your role decides what you see.</p>
+      {% if expired %}<div role="alert" class="sw-alert sw-alert-warning"><p>Your session ended. Sign in again.</p></div>{% endif %}
+      {% if error %}<div role="alert" id="token-error" class="sw-alert sw-alert-error"><p>{{ error }}</p></div>{% endif %}
+      <form class="sl-form" method="post" action="{{ url_for('insights.login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="token">Access token</label>
+        <input class="si-input" id="token" name="token" type="password" required autocomplete="current-password" spellcheck="false" placeholder="swt_…"{% if error %} aria-invalid="true" aria-describedby="token-error token-help"{% else %} aria-describedby="token-help"{% endif %} autofocus>
+        <p id="token-help" class="sw-muted">Starts with swt_. It is checked on the server and never kept in your browser.</p>
+        <button class="sw-btn sw-btn-primary sl-submit" type="submit">Sign in</button>
+      </form>
+      <p class="sw-muted sl-foot">No token, or lost it? Ask an administrator for a new one. Tokens cannot be recovered.</p>
+    </section>
+  </main>
+</body>
+</html>
