@@ -1,0 +1,65 @@
+/* Colour themes. Loaded after tokens.css: it only overrides token values, no component styles.
+   Dark is the default; static/js/theme.js sets <html data-theme> from the system or the user's choice.
+   Accent is teal in both themes. Every text/background pair below is at least 4.5 to 1. */
+/* Palette: slate neutrals #4B5563 #6B7280 #9CA3AF #1F2937 #111827 #F3F4F6, teal accent. */
+:root {
+  color-scheme: dark;
+  --sw-bg: #111827;
+  --sw-surface: #1f2937;
+  --sw-surface-2: #18212f;
+  --sw-chip: #374151;
+  --sw-border: #4b5563;
+  --sw-divider: #2b3544;
+  --sw-divider-soft: #283241;
+  --sw-text: #f3f4f6;
+  --sw-text-secondary: #d1d5db;
+  --sw-text-muted: #9ca3af;
+  --sw-accent: #3fb8a5;
+  --sw-on-light: #111827;
+  --sw-meter-off: #374151;
+  --sw-shadow-card: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sw-bg: #f3f4f6;
+  --sw-surface: #ffffff;
+  --sw-surface-2: #eef0f3;
+  --sw-chip: #e5e7eb;
+  --sw-border: #c9cdd4;
+  --sw-divider: #e1e4e8;
+  --sw-divider-soft: #eceef1;
+  --sw-text: #111827;
+  --sw-text-secondary: #374151;
+  --sw-text-muted: #4b5563;
+  --sw-accent: #0b7a6e;
+  --sw-on-light: #ffffff;
+
+  --sw-sev-critical: #b42340;
+  --sw-sev-critical-bg: #fbe8ec;
+  --sw-sev-high: #8a5700;
+  --sw-sev-high-bg: #fbefd2;
+  --sw-sev-medium: #4b5563;
+  --sw-sev-low: #6b7280;
+  --sw-sev-info: #1b5ea8;
+  --sw-sev-info-bg: #e2edfa;
+  --sw-positive: #17704f;
+  --sw-positive-bg: #def3e9;
+  --sw-meter-off: #d5d9df;
+
+  --sw-paper-back: #cfcfca;
+  --sw-shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+/* Theme switch in the rail */
+.sw-theme { width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--sw-text-muted); cursor: pointer; }
+.sw-theme:hover { color: var(--sw-text); }
+.sw-theme .i-moon { display: none; }
+:root[data-theme="light"] .sw-theme .i-sun { display: none; }
+:root[data-theme="light"] .sw-theme .i-moon { display: block; }
+.sw-rail-end { margin-top: auto; display: flex; flex-direction: column; align-items: center; }
+.sw-rail-end form { margin: 0; }
+.sw-rail-end form button { width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--sw-text-muted); cursor: pointer; }
+.sw-rail-end form button:hover { color: var(--sw-text); }
+.sw-theme-float { position: fixed; top: var(--sw-space-3); right: var(--sw-space-3); width: 40px; border: 1px solid var(--sw-border); border-radius: var(--sw-radius-pill); background: var(--sw-surface); }
+@media (max-width: 640px) { .sw-rail-end { margin: 0; flex-direction: row; } }

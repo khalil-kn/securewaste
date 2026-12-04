@@ -1,6 +1,8 @@
 {# Shared pieces of the dashboard pages. Metadata only: never print a filename, snippet or finding value. #}
 {% macro dia(label) %}<span class="dia dia-{{ label.split()[0]|lower }}" aria-hidden="true"></span>{% endmacro %}
 
+{% macro cat(c) %}{{ 'IBAN' if c == 'iban' else c|replace('_', ' ')|capitalize }}{% endmacro %}
+
 {% macro risk(value) %}
 {% if value %}<span class="si-risk si-risk-{{ value|lower }}">{{ value }}</span>{% else %}<span class="si-risk si-risk-none" title="No risk was reported for this scan">Not rated</span>{% endif %}
 {% endmacro %}
@@ -27,7 +29,7 @@
 <div class="si-scroll" tabindex="0" role="region" aria-label="{{ caption }}">
   <table class="si-table si-table-scans">
     <caption class="si-sr">{{ caption }}</caption>
-    <thead><tr><th scope="col">Scan</th><th scope="col">Received (UTC)</th><th scope="col">Class</th><th scope="col">Risk</th><th scope="col">Emails</th><th scope="col">Phones</th><th scope="col">Keywords</th><th scope="col">Contents</th><th scope="col"><span class="si-sr">Open</span></th></tr></thead>
+    <thead><tr><th scope="col">Scan</th><th scope="col">Received (UTC)</th><th scope="col">Class</th><th scope="col">Risk</th><th scope="col" class="n">Emails</th><th scope="col" class="n">Phones</th><th scope="col" class="n">Keywords</th><th scope="col">Contents</th><th scope="col"><span class="si-sr">Open</span></th></tr></thead>
     <tbody>
     {% for s in items %}
       <tr>
@@ -35,7 +37,7 @@
         <td class="sw-num" data-label="Received (UTC)">{{ s.timestamp[:16]|replace('T', ' ') }}</td>
         <td data-label="Class">{{ dia(s.classification) }}{{ s.classification }}</td>
         <td data-label="Risk">{{ risk(s.risk) }}</td>
-        <td class="sw-num" data-label="Emails">{{ s.counts.email }}</td><td class="sw-num" data-label="Phones">{{ s.counts.phone }}</td><td class="sw-num" data-label="Keywords">{{ s.counts.keyword }}</td>
+        <td class="n" data-label="Emails">{{ s.counts.email }}</td><td class="n" data-label="Phones">{{ s.counts.phone }}</td><td class="n" data-label="Keywords">{{ s.counts.keyword }}</td>
         <td data-label="Contents"><span class="si-redact" role="img" aria-label="Contents not stored"></span></td>
         <td class="act"><a href="{{ url_for('insights.scan_detail', event_id=s.event_id) }}">Details<span class="si-sr"> for scan at {{ s.timestamp[:16] }}</span></a></td>
       </tr>

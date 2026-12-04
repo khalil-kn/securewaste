@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · SecureWaste</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
 </head>
 <body>
+  {% from "_rail.html" import theme_toggle %}
+  <div class="sw-theme-float">{{ theme_toggle() }}</div>
   <a class="skip" href="#token">Skip to sign in</a>
   <main class="sl-page" id="main">
     <section class="sl-story" aria-labelledby="story-h">
