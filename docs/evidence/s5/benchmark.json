@@ -1,0 +1,294 @@
+{
+  "environment": {
+    "commit": "42dd7fb",
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "python": "3.13.18",
+    "packages": {
+      "flask": "3.1.3",
+      "pymupdf": "1.28.2",
+      "scikit-learn": "1.6.1",
+      "psycopg": "3.3.9",
+      "werkzeug": "3.1.9"
+    },
+    "sync_default": "disabled",
+    "runs_per_case": 10
+  },
+  "Latency (normal inputs)": {
+    "TXT short (1 KB)": {
+      "n": 10,
+      "median_ms": 11.1,
+      "min_ms": 8.0,
+      "max_ms": 12.2,
+      "p95_ms": 12.2,
+      "bytes": 1026,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "PDF 1 page": {
+      "n": 10,
+      "median_ms": 5.9,
+      "min_ms": 5.6,
+      "max_ms": 6.4,
+      "p95_ms": 6.4,
+      "bytes": 891,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "PDF 2 pages (F01 Google Docs)": {
+      "n": 10,
+      "median_ms": 10.4,
+      "min_ms": 10.0,
+      "max_ms": 11.0,
+      "p95_ms": 11.0,
+      "bytes": 67149,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "PDF 3 pages (F02)": {
+      "n": 10,
+      "median_ms": 7.8,
+      "min_ms": 7.6,
+      "max_ms": 8.7,
+      "p95_ms": 8.7,
+      "bytes": 27819,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "PDF 10 pages": {
+      "n": 10,
+      "median_ms": 8.6,
+      "min_ms": 8.0,
+      "max_ms": 9.2,
+      "p95_ms": 9.2,
+      "bytes": 4741,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "PDF 100 pages (page limit)": {
+      "n": 10,
+      "median_ms": 34.7,
+      "min_ms": 32.8,
+      "max_ms": 54.4,
+      "p95_ms": 54.4,
+      "bytes": 43833,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "TXT 1.9 M chars (near text limit)": {
+      "n": 10,
+      "median_ms": 2248.6,
+      "min_ms": 2071.1,
+      "max_ms": 2402.1,
+      "p95_ms": 2402.1,
+      "bytes": 1900000,
+      "status": [
+        200
+      ],
+      "success": 10
+    }
+  },
+  "Boundary, malformed and empty inputs": {
+    "PDF 101 pages (over page limit)": {
+      "n": 3,
+      "median_ms": 2.0,
+      "min_ms": 2.0,
+      "max_ms": 2.4,
+      "p95_ms": 2.4,
+      "bytes": 44269,
+      "status": [
+        400
+      ],
+      "success": 0
+    },
+    "File 10 MB + 1 byte (over size limit)": {
+      "n": 3,
+      "median_ms": 7.5,
+      "min_ms": 7.1,
+      "max_ms": 7.6,
+      "p95_ms": 7.6,
+      "bytes": 10485761,
+      "status": [
+        413
+      ],
+      "success": 0
+    },
+    "TXT 2,000,001 chars (over text limit)": {
+      "n": 3,
+      "median_ms": 7.6,
+      "min_ms": 7.5,
+      "max_ms": 8.4,
+      "p95_ms": 8.4,
+      "bytes": 2000001,
+      "status": [
+        422
+      ],
+      "success": 0
+    },
+    "Malformed PDF": {
+      "n": 3,
+      "median_ms": 1.4,
+      "min_ms": 1.4,
+      "max_ms": 1.5,
+      "p95_ms": 1.5,
+      "bytes": 26,
+      "status": [
+        400
+      ],
+      "success": 0
+    },
+    "Image-only PDF (no text layer)": {
+      "n": 3,
+      "median_ms": 2.3,
+      "min_ms": 2.2,
+      "max_ms": 2.4,
+      "p95_ms": 2.4,
+      "bytes": 651,
+      "status": [
+        422
+      ],
+      "success": 0
+    },
+    "Empty TXT": {
+      "n": 3,
+      "median_ms": 1.3,
+      "min_ms": 1.2,
+      "max_ms": 1.4,
+      "p95_ms": 1.4,
+      "bytes": 0,
+      "status": [
+        400
+      ],
+      "success": 0
+    }
+  },
+  "Model fallback and offline sync": {
+    "Normal (model loaded, sync off)": {
+      "n": 10,
+      "median_ms": 10.5,
+      "min_ms": 10.1,
+      "max_ms": 13.3,
+      "p95_ms": 13.3,
+      "bytes": 67149,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "Model missing (rule fallback)": {
+      "n": 10,
+      "median_ms": 7.7,
+      "min_ms": 7.5,
+      "max_ms": 9.7,
+      "p95_ms": 9.7,
+      "bytes": 67149,
+      "status": [
+        200
+      ],
+      "success": 10
+    },
+    "Cloud refused (port closed)": {
+      "n": 3,
+      "median_ms": 10.9,
+      "min_ms": 10.6,
+      "max_ms": 10.9,
+      "p95_ms": 10.9,
+      "bytes": 67149,
+      "status": [
+        200
+      ],
+      "success": 3
+    },
+    "Cloud hung (timeout 3 s)": {
+      "n": 3,
+      "median_ms": 6024.5,
+      "min_ms": 6019.3,
+      "max_ms": 6025.6,
+      "p95_ms": 6025.6,
+      "bytes": 67149,
+      "status": [
+        200
+      ],
+      "success": 3
+    }
+  },
+  "Cloud API with database outage": {
+    "DB refused (port closed)": {
+      "n": 3,
+      "median_ms": 1.1,
+      "min_ms": 1.0,
+      "max_ms": 1.9,
+      "p95_ms": 1.9,
+      "status": [
+        503
+      ]
+    },
+    "DB hung (connect_timeout 5 s)": {
+      "n": 2,
+      "median_ms": 10002.9,
+      "min_ms": 10002.7,
+      "max_ms": 10003.0,
+      "p95_ms": 10003.0,
+      "status": [
+        503
+      ]
+    },
+    "DB restored (real PostgreSQL)": {
+      "n": 3,
+      "median_ms": 11.1,
+      "min_ms": 10.2,
+      "max_ms": 15.7,
+      "p95_ms": 15.7,
+      "status": [
+        201
+      ]
+    }
+  },
+  "Concurrent requests (threaded local server)": {
+    "1 parallel request(s)": {
+      "n": 1,
+      "median_ms": 34.3,
+      "min_ms": 34.3,
+      "max_ms": 34.3,
+      "p95_ms": 34.3,
+      "status": [
+        200
+      ],
+      "isolated": true
+    },
+    "2 parallel request(s)": {
+      "n": 2,
+      "median_ms": 11.8,
+      "min_ms": 10.0,
+      "max_ms": 13.7,
+      "p95_ms": 13.7,
+      "status": [
+        200
+      ],
+      "isolated": true
+    },
+    "5 parallel request(s)": {
+      "n": 5,
+      "median_ms": 34.0,
+      "min_ms": 31.0,
+      "max_ms": 37.0,
+      "p95_ms": 37.0,
+      "status": [
+        200
+      ],
+      "isolated": true
+    }
+  }
+}

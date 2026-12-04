@@ -1,0 +1,100 @@
+{"id": "H001", "label": "Public", "format": "press", "text": "Press release: Medina Robotics opens a second assembly line in Sfax, creating space for local apprentices this spring."}
+{"id": "H002", "label": "Public", "format": "web", "text": "Frequently asked questions\nQ: Do you ship to Sousse?\nA: Yes, standard delivery takes three to five working days."}
+{"id": "H003", "label": "Public", "format": "notice", "text": "The city library will extend its opening hours during the exam period, from 8:00 to 22:00, Monday to Saturday."}
+{"id": "H004", "label": "Public", "format": "blog", "text": "Five habits of teams that ship reliable software: small changes, code review, automated tests, clear ownership and calm incident reviews."}
+{"id": "H005", "label": "Public", "format": "event", "text": "Join us for the Hackathon Carthage 2027 opening ceremony. Registration is open to all students on our website."}
+{"id": "H006", "label": "Public", "format": "guide", "text": "How to back up your phone: open settings, choose backup, select a destination and run your first backup tonight."}
+{"id": "H007", "label": "Public", "format": "product", "text": "Our new water bottle keeps drinks cold for 24 hours and comes in four colours: sand, olive, navy and coral."}
+{"id": "H008", "label": "Public", "format": "menu", "text": "Lunch menu today: lentil soup, grilled fish with couscous, and orange salad for dessert."}
+{"id": "H009", "label": "Public", "format": "edu", "text": "Lesson 3: a firewall filters traffic between networks based on rules about addresses, ports and protocols."}
+{"id": "H010", "label": "Public", "format": "job", "text": "We are hiring junior web developers. Apply through the careers page; interviews start in January."}
+{"id": "H011", "label": "Public", "format": "newsletter", "text": "Monthly newsletter: our volunteers planted 400 olive trees, and the community garden now has a children's corner."}
+{"id": "H012", "label": "Public", "format": "tips", "text": "Security tip of the week: be careful with unexpected attachments, even when the sender looks familiar."}
+{"id": "H013", "label": "Public", "format": "fr_annonce", "text": "Avis au public : la piscine municipale sera fermée lundi pour nettoyage. Réouverture mardi à 9 h."}
+{"id": "H014", "label": "Public", "format": "faq", "text": "Why does a password manager help? It creates long unique passwords so one leaked site does not expose your other accounts."}
+{"id": "H015", "label": "Public", "format": "travel", "text": "Visitor guide: the old town is best explored on foot. Comfortable shoes and a bottle of water are recommended."}
+{"id": "H016", "label": "Public", "format": "release_notes", "text": "Version 2.4 of our open-source parser adds UTF-8 error recovery and fixes a crash on empty input files."}
+{"id": "H017", "label": "Public", "format": "policy_public", "text": "Our cookie notice: we use essential cookies to keep the site working and optional cookies only with your consent."}
+{"id": "H018", "label": "Public", "format": "sports", "text": "Weekend results: the university football team won 3-1 and will play the regional final next Sunday."}
+{"id": "H019", "label": "Public", "format": "edu2", "text": "An IBAN starts with a two-letter country code followed by two check digits; banks use it to route transfers."}
+{"id": "H020", "label": "Public", "format": "agenda_public", "text": "Public talk agenda: 18:00 welcome, 18:15 keynote on open data, 19:00 questions from the audience."}
+{"id": "H021", "label": "Public", "format": "recipe", "text": "Recipe: mix flour, water, salt and yeast, let the dough rest for one hour, then bake at 220 degrees."}
+{"id": "H022", "label": "Public", "format": "fr_conseil", "text": "Conseil cybersécurité : activez la vérification en deux étapes sur vos comptes de messagerie."}
+{"id": "H023", "label": "Public", "format": "announcement", "text": "We are proud to announce that our app now supports Arabic, French and English interfaces."}
+{"id": "H024", "label": "Public", "format": "science", "text": "The Mars rover collected rock samples that may show signs of ancient water flows."}
+{"id": "H025", "label": "Public", "format": "maintenance_public", "text": "Scheduled website maintenance on Saturday from 02:00 to 04:00 UTC. Online orders will resume afterwards."}
+{"id": "H026", "label": "Internal", "format": "memo", "text": "Team memo: from next week, stand-up moves to 9:30 in meeting room B. Please update your calendars."}
+{"id": "H027", "label": "Internal", "format": "email", "text": "Hi all,\nThe printer on the second floor is out of toner again. Facilities will replace it tomorrow.\nThanks, Amira"}
+{"id": "H028", "label": "Internal", "format": "chat", "text": "[10:42] Yassine: staging deploy finished, can someone from QA smoke-test the checkout page before lunch?"}
+{"id": "H029", "label": "Internal", "format": "ticket", "text": "Ticket OPS-2214: rotate the log files on build-agent-3, disk usage is at 81%. Assigned to platform team."}
+{"id": "H030", "label": "Internal", "format": "meeting", "text": "Retro notes: what went well - faster reviews; to improve - flaky integration tests; action - quarantine them by Friday."}
+{"id": "H031", "label": "Internal", "format": "directory", "text": "Support rota contact: helpdesk.rota@medina-robotics.example, extension 2041 during office hours."}
+{"id": "H032", "label": "Internal", "format": "onboarding", "text": "New starters: collect your badge from reception, then book the laptop setup session with IT on the intranet."}
+{"id": "H033", "label": "Internal", "format": "plan", "text": "Q1 roadmap draft for the mobile team: offline mode, dark theme, and a cleanup of the settings screen."}
+{"id": "H034", "label": "Internal", "format": "fr_note", "text": "Note interne : la réunion d'équipe de jeudi est déplacée à 14 h dans la salle Carthage."}
+{"id": "H035", "label": "Internal", "format": "process", "text": "Code freeze for release 5.2 starts Wednesday at noon. Only bug fixes approved by the release manager may be merged."}
+{"id": "H036", "label": "Internal", "format": "email2", "text": "From: noura.ops@medina-robotics.example\nSubject: Server room access\nPlease sign the visitor log when you enter the server room."}
+{"id": "H037", "label": "Internal", "format": "training", "text": "Reminder: the internal secure-coding workshop is mandatory for all developers and runs on 12 January."}
+{"id": "H038", "label": "Internal", "format": "inventory", "text": "Equipment check: 14 laptops, 6 monitors and 3 docking stations are available in the IT storeroom."}
+{"id": "H039", "label": "Internal", "format": "incident_internal", "text": "Minor incident: the wiki was slow for 20 minutes after the cache restart. No data loss, root cause under review."}
+{"id": "H040", "label": "Internal", "format": "schedule", "text": "Holiday cover for the support desk: Mehdi covers mornings, Ines covers afternoons, call 71 234 567 if both are out."}
+{"id": "H041", "label": "Internal", "format": "architecture", "text": "Internal design note: the billing service will call the new tax module through the message queue instead of HTTP."}
+{"id": "H042", "label": "Internal", "format": "survey", "text": "Please fill in the internal workplace survey by Friday; results are shared with team leads only."}
+{"id": "H043", "label": "Internal", "format": "jira_comment", "text": "Moved SCRUM-512 back to In Progress: the login page still breaks on narrow screens."}
+{"id": "H044", "label": "Internal", "format": "facilities", "text": "Parking lot B will be closed on Monday for repainting. Staff can use the overflow area near the warehouse."}
+{"id": "H045", "label": "Internal", "format": "standup", "text": "Daily update: finished the export button, today reviewing Hana's PR, blocked on the test environment."}
+{"id": "H046", "label": "Internal", "format": "policy_internal", "text": "Internal guideline: tag every support ticket with a product area so weekly reports stay accurate."}
+{"id": "H047", "label": "Internal", "format": "fr_email", "text": "Bonjour l'équipe, merci d'envoyer vos feuilles de temps à karim.rh@medina-robotics.example avant vendredi."}
+{"id": "H048", "label": "Internal", "format": "capacity", "text": "Capacity planning: the data team needs two extra build minutes per day; current quota is enough until March."}
+{"id": "H049", "label": "Internal", "format": "vendor_meeting", "text": "Reminder for the sales team: vendor demo of the new CRM on Tuesday at 11:00, join from the usual room."}
+{"id": "H050", "label": "Internal", "format": "dev_notes", "text": "Dev notes: switch the local dev database to the shared docker compose file in the repo before next sprint."}
+{"id": "H051", "label": "Confidential", "format": "payslip", "text": "Payslip December: employee Salma Trabelsi, gross salary 4,200 TND, net 3,350 TND, bonus 300 TND."}
+{"id": "H052", "label": "Confidential", "format": "bank", "text": "Supplier payment instructions: pay invoice 7781 to IBAN TN59 1000 6035 1835 9847 8831 before 15 January."}
+{"id": "H053", "label": "Confidential", "format": "hr", "text": "Disciplinary meeting summary for employee #4471: two late arrivals and one missed shift; written warning issued."}
+{"id": "H054", "label": "Confidential", "format": "medical", "text": "Sick leave certificate: patient treated for a fractured wrist, rest recommended for three weeks."}
+{"id": "H055", "label": "Confidential", "format": "contract", "text": "Clause 7 of the distribution agreement: exclusive rights in Tunisia and Algeria for five years at a 12% commission."}
+{"id": "H056", "label": "Confidential", "format": "marked", "text": "CONFIDENTIAL\nDraft results Q4: revenue up 9%, margin down 2 points; not for distribution before the board meeting."}
+{"id": "H057", "label": "Confidential", "format": "card", "text": "Customer refund form: card 4111 1111 1111 1111, amount 89.90 TND, reason damaged parcel."}
+{"id": "H058", "label": "Confidential", "format": "legal", "text": "Pending litigation: the company may settle the trademark dispute for up to 150,000 TND."}
+{"id": "H059", "label": "Confidential", "format": "merger", "text": "Project Falcon: preliminary talks to acquire a logistics start-up; valuation range still under negotiation."}
+{"id": "H060", "label": "Confidential", "format": "customer_list", "text": "Top customers by annual spend: Atlas Retail 1.2M TND, Nour Pharma 860K TND, Sahel Foods 640K TND."}
+{"id": "H061", "label": "Confidential", "format": "id", "text": "Employee file update: national ID number 08912345 and home address in Ariana recorded for payroll."}
+{"id": "H062", "label": "Confidential", "format": "fr_salaire", "text": "Grille salariale 2027 : ingénieur junior 2 800 TND, ingénieur confirmé 4 100 TND, chef d'équipe 5 600 TND."}
+{"id": "H063", "label": "Confidential", "format": "performance", "text": "Performance review: Omar consistently misses deadlines; recommended for a performance improvement plan."}
+{"id": "H064", "label": "Confidential", "format": "pricing", "text": "Internal price floor for the tender: we will not bid below 2.3 million TND; competitors expected near 2.6 million."}
+{"id": "H065", "label": "Confidential", "format": "restricted", "text": "RESTRICTED - Security audit findings: three web servers run unsupported software and lack recent patches."}
+{"id": "H066", "label": "Confidential", "format": "insurance", "text": "Claim form: policy holder Rania Mansour, claim amount 6,700 TND for water damage, approved pending inspection."}
+{"id": "H067", "label": "Confidential", "format": "loan", "text": "Credit decision: applicant monthly income 3,100 TND, existing debt 900 TND per month, loan approved at 9.5%."}
+{"id": "H068", "label": "Confidential", "format": "passport", "text": "Travel booking for the trade fair: traveller Ahmed Ben Salah, passport number K1234567, flight on 3 March."}
+{"id": "H069", "label": "Confidential", "format": "fr_contrat", "text": "Avenant au contrat de travail : nouvelle rémunération mensuelle de 3 900 TND à compter du 1er février."}
+{"id": "H070", "label": "Confidential", "format": "budget", "text": "Draft budget not yet approved: marketing cut by 30%, two open positions frozen until June."}
+{"id": "H071", "label": "Confidential", "format": "complaint", "text": "Whistleblower report received about expense fraud in the regional office; investigation opened, names withheld."}
+{"id": "H072", "label": "Confidential", "format": "student", "text": "Student record: Lina H., GPA 2.1, academic probation notice sent to family on 10 November."}
+{"id": "H073", "label": "Confidential", "format": "bank_statement", "text": "Account statement excerpt: account ending 4482, balance 18,250.40 TND, overdraft limit 2,000 TND."}
+{"id": "H074", "label": "Confidential", "format": "layoffs", "text": "Restructuring plan (board only): close the Gabes depot and reduce headcount by 18 in Q2."}
+{"id": "H075", "label": "Confidential", "format": "background", "text": "Background check result for candidate 2291: previous employer confirmed, one unpaid court fine noted."}
+{"id": "H076", "label": "Highly Confidential", "format": "env", "text": "# production .env\nDB_HOST=db-prod-2\nDB_USER=app\nDB_PASSWORD=Wq8#rT2!mZ5p"}
+{"id": "H077", "label": "Highly Confidential", "format": "chat_secret", "text": "[16:05] Sami: the new admin password for the firewall is Tn!2027$Kraken, change it after the audit."}
+{"id": "H078", "label": "Highly Confidential", "format": "pem", "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAAFictionalKeyForTestsOnly\n-----END OPENSSH PRIVATE KEY-----"}
+{"id": "H079", "label": "Highly Confidential", "format": "aws", "text": "Backup job config: aws_access_key_id = AKIAZXCVBNMASDFGHJKL, region eu-west-3, bucket nightly-dumps."}
+{"id": "H080", "label": "Highly Confidential", "format": "url_creds", "text": "Connection string: mysql://reporting:Pz7!kQ9w@10.0.4.12:3306/finance"}
+{"id": "H081", "label": "Highly Confidential", "format": "recovery", "text": "Break-glass procedure: domain admin recovery codes 4821-7730, 1194-6602 and 8857-0413. Store offline."}
+{"id": "H082", "label": "Highly Confidential", "format": "api_key", "text": "Payment gateway settings: api_key = 7f3c9a1e5b8d4f20a6c1e9b7d3f5a8c2, mode=live."}
+{"id": "H083", "label": "Highly Confidential", "format": "wifi", "text": "Guest network is public, but the management VLAN Wi-Fi key is Lagoon#7731!Vx, do not share."}
+{"id": "H084", "label": "Highly Confidential", "format": "ssh", "text": "Jump host access: ssh deploy@203.0.113.15 with password Dz4$fG8&hJ2k until keys are rolled out."}
+{"id": "H085", "label": "Highly Confidential", "format": "jwt_secret", "text": "Auth service config: JWT_SIGNING_SECRET=b9!Kx2@Lq7#Vm4$Zr8"}
+{"id": "H086", "label": "Highly Confidential", "format": "fr_mdp", "text": "Mot de passe du compte administrateur ERP : Carth@ge2027!Rx, à changer après la migration."}
+{"id": "H087", "label": "Highly Confidential", "format": "token", "text": "GitLab deploy token for the release pipeline: token: glpat-Fict10nalT0kenValue99"}
+{"id": "H088", "label": "Highly Confidential", "format": "vault", "text": "Vault unseal key share 2 of 5: 9fA2-kL7q-Xw3e-Rt8y-Ui0p. Keep it in the safe, never email it."}
+{"id": "H089", "label": "Highly Confidential", "format": "db_dump", "text": "Restore notes: pg_restore with user postgres, PGPASSWORD=Pg!Restore#2027 on the DR server."}
+{"id": "H090", "label": "Highly Confidential", "format": "twofa", "text": "Seed for the shared on-call 2FA account (TOTP secret): JBSWY3DPEHPK3PXP-FICTIONAL."}
+{"id": "H091", "label": "Highly Confidential", "format": "cert", "text": "The root CA private signing key and its passphrase are attached to this ticket for the HSM migration."}
+{"id": "H092", "label": "Highly Confidential", "format": "smtp", "text": "Mail relay credentials: smtp user alerts@medina-robotics.example, smtp password Ml!Relay2027#q."}
+{"id": "H093", "label": "Highly Confidential", "format": "kube", "text": "kubeconfig excerpt: users: - name: cluster-admin, token: eyJhbGciOiJSUzI1NiJ9.FictionalPayload.FictionalSig"}
+{"id": "H094", "label": "Highly Confidential", "format": "cloud_console", "text": "Root account login for the cloud console: user root, password Cl0ud!Root#88, MFA disabled temporarily."}
+{"id": "H095", "label": "Highly Confidential", "format": "bank_api", "text": "Bank API production client secret: client_secret=Bk7$Qp2!Lm9#Xz4 (rotate quarterly)."}
+{"id": "H096", "label": "Highly Confidential", "format": "router", "text": "Core router enable secret: enable secret R0uter!Core#2027"}
+{"id": "H097", "label": "Highly Confidential", "format": "backup_key", "text": "Encryption key for the offsite backups: key=AES256:3c8f1a9e7b2d5f40c6a8e1b3d9f7a2c5"}
+{"id": "H098", "label": "Highly Confidential", "format": "pin", "text": "Safe combination and alarm PIN for the server room: safe 48-12-77, alarm 9031."}
+{"id": "H099", "label": "Highly Confidential", "format": "ci_secret", "text": "CI variable leaked in the build log: SONAR_TOKEN=sqp_fict10nal8a7b6c5d4e3f2a1b0c9d8e7f6a5b4"}
+{"id": "H100", "label": "Highly Confidential", "format": "fr_cle", "text": "Clé API de production du service SMS : api_key=Sms!Prod#4471Kx, ne pas la partager."}
